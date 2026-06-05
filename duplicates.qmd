@@ -1,0 +1,154 @@
+---
+title: "Duplikaty"
+subtitle: "Jak sprawdzić, czy dane zawierają powtarzające się obserwacje"
+---
+
+## Cel tej części
+
+Duplikaty to powtarzające się wiersze w danych.
+
+W projektach Machine Learning mogą być problemem, ponieważ model może zbyt mocno nauczyć się powtarzających się obserwacji.  
+Jeżeli ten sam rekord występuje kilka razy, model może traktować go jako ważniejszy niż powinien.
+
+W tej części sprawdzimy:
+
+- czy w zbiorze Titanic występują duplikaty,
+- jak je interpretować,
+- czy trzeba je usuwać,
+- jak udokumentować decyzję analityczną.
+
+## Import bibliotek
+
+```{python}
+import pandas as pd
+import seaborn as sns
+```
+
+## Wczytanie danych
+
+Na początku wczytujemy oryginalny zbiór Titanic:
+
+```{python}
+df = sns.load_dataset("titanic")
+df.head()
+```
+
+## Sprawdzenie liczby pełnych duplikatów
+
+Pełny duplikat oznacza, że cały wiersz jest identyczny z innym wierszem.
+
+```{python}
+duplicate_count = df.duplicated().sum()
+duplicate_count
+```
+
+## Procent duplikatów w danych
+
+```{python}
+duplicate_percent = df.duplicated().mean() * 100
+duplicate_percent
+```
+
+## Wyświetlenie zduplikowanych wierszy
+
+```{python}
+duplicates = df[df.duplicated()]
+duplicates.head()
+```
+
+Jeżeli wynik jest pusty albo bardzo mały, oznacza to, że pełne duplikaty nie są dużym problemem w tym zbiorze.
+
+## Dlaczego samo `duplicated()` nie zawsze wystarcza?
+
+W praktycznych projektach nie zawsze szukamy tylko pełnych duplikatów.  
+Czasami dwa rekordy mogą dotyczyć tej samej osoby, ale różnić się jedną kolumną, np. błędnym wiekiem albo literówką.
+
+W zbiorze Titanic z biblioteki `seaborn` nie mamy kolumny z imieniem pasażera, więc nie możemy łatwo sprawdzić, czy dwie obserwacje opisują tę samą osobę.
+
+Gdybyśmy mieli pełniejszy zbiór z kolumnami `Name`, `Ticket` albo `PassengerId`, moglibyśmy sprawdzić duplikaty po wybranych kolumnach.
+
+## Przykład sprawdzenia duplikatów po wybranych kolumnach
+
+Sprawdźmy, czy istnieją powtarzające się kombinacje kilku cech:
+
+```{python}
+selected_columns = ["sex", "age", "fare", "class", "embarked"]
+
+df.duplicated(subset=selected_columns).sum()
+```
+
+To nie oznacza automatycznie błędu.  
+Kilka osób mogło mieć ten sam wiek, płeć, klasę i podobną cenę biletu.
+
+Dlatego duplikaty po wybranych kolumnach trzeba interpretować ostrożnie.
+
+## Podgląd potencjalnie podobnych rekordów
+
+```{python}
+potential_duplicates = df[df.duplicated(subset=selected_columns, keep=False)]
+potential_duplicates.head(10)
+```
+
+Takie rekordy mogą wyglądać podobnie, ale bez unikalnego identyfikatora pasażera nie mamy pewności, że są błędem.
+
+## Decyzja analityczna
+
+W tym projekcie przyjmujemy następującą decyzję:
+
+::: {.callout-note}
+Nie usuwamy automatycznie rekordów podobnych po wybranych kolumnach, ponieważ mogą opisywać różnych pasażerów.
+:::
+
+Usunięcie ich bez pewności mogłoby doprowadzić do utraty poprawnych danych.
+
+## Usuwanie pełnych duplikatów
+
+Jeśli w danych występują pełne duplikaty, możemy je usunąć w bezpieczny sposób:
+
+```{python}
+df_no_duplicates = df.drop_duplicates()
+df_no_duplicates.shape
+```
+
+Porównajmy rozmiar danych przed i po usunięciu pełnych duplikatów:
+
+```{python}
+comparison = pd.DataFrame({
+    "dataset": ["before", "after"],
+    "rows": [df.shape[0], df_no_duplicates.shape[0]],
+    "columns": [df.shape[1], df_no_duplicates.shape[1]]
+})
+
+comparison
+```
+
+## Zapis danych po usunięciu pełnych duplikatów
+
+Zapisujemy wersję danych bez pełnych duplikatów:
+
+```{python}
+df_no_duplicates.to_csv("data/processed/titanic_no_duplicates.csv", index=False)
+```
+
+## Wnioski
+
+W tej części projektu:
+
+1. sprawdziliśmy liczbę pełnych duplikatów,
+2. policzyliśmy procent duplikatów,
+3. sprawdziliśmy potencjalnie podobne rekordy,
+4. wyjaśniliśmy, dlaczego nie każdy podobny rekord jest błędem,
+5. podjęliśmy decyzję analityczną,
+6. zapisaliśmy dane po usunięciu pełnych duplikatów.
+
+## Co dalej?
+
+W kolejnej części przeanalizujemy **typy danych**.
+
+Sprawdzimy:
+
+- które kolumny są numeryczne,
+- które kolumny są kategoryczne,
+- które zmienne trzeba zakodować,
+- które kolumny mogą być nadmiarowe,
+- jak przygotować strukturę danych pod model Machine Learning.

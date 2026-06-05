@@ -1,0 +1,260 @@
+---
+title: "Typy danych"
+subtitle: "Jak rozpoznać kolumny numeryczne, kategoryczne i problematyczne przed modelowaniem ML"
+---
+
+## Cel tej części
+
+Modele Machine Learning wymagają danych w odpowiedniej postaci.
+
+Większość modeli nie potrafi bezpośrednio pracować na tekście, etykietach ani kolumnach opisowych.  
+Dlatego przed trenowaniem modelu musimy sprawdzić:
+
+- które kolumny są numeryczne,
+- które kolumny są kategoryczne,
+- które kolumny zawierają wartości logiczne,
+- które kolumny są nadmiarowe,
+- które kolumny trzeba zakodować,
+- które kolumny warto usunąć przed modelowaniem.
+
+## Import bibliotek
+
+```{python}
+import pandas as pd
+import numpy as np
+import seaborn as sns
+```
+
+## Wczytanie danych
+
+```{python}
+df = sns.load_dataset("titanic")
+df.head()
+```
+
+## Sprawdzenie typów danych
+
+```{python}
+df.dtypes
+```
+
+Typ danych mówi nam, w jaki sposób Pandas interpretuje daną kolumnę.
+
+Najczęściej spotykamy:
+
+| Typ danych | Znaczenie |
+|---|---|
+| `int64` | liczby całkowite |
+| `float64` | liczby zmiennoprzecinkowe |
+| `object` | tekst lub mieszane wartości |
+| `category` | zmienna kategoryczna |
+| `bool` | wartość logiczna `True` / `False` |
+
+## Podział kolumn według typu
+
+```{python}
+numeric_columns = df.select_dtypes(include=["int64", "float64"]).columns.tolist()
+categorical_columns = df.select_dtypes(include=["object", "category", "bool"]).columns.tolist()
+
+numeric_columns, categorical_columns
+```
+
+## Kolumny numeryczne
+
+```{python}
+df[numeric_columns].head()
+```
+
+Kolumny numeryczne są najłatwiejsze do użycia w modelu, ale to nie znaczy, że są od razu gotowe.
+
+Trzeba jeszcze sprawdzić:
+
+- braki danych,
+- wartości odstające,
+- skalę wartości,
+- sens biznesowy danej kolumny.
+
+## Kolumny kategoryczne
+
+```{python}
+df[categorical_columns].head()
+```
+
+Kolumny kategoryczne opisują klasy, etykiety albo grupy.
+
+Przykłady:
+
+- `sex`,
+- `embarked`,
+- `class`,
+- `who`,
+- `adult_male`,
+- `alone`.
+
+Model ML nie przyjmie większości takich kolumn bez przygotowania.  
+Będziemy musieli je zakodować, np. przez One-Hot Encoding.
+
+## Liczba unikalnych wartości
+
+```{python}
+unique_values = df.nunique().sort_values()
+unique_values
+```
+
+Liczba unikalnych wartości pomaga zdecydować, jak traktować kolumnę.
+
+Kolumna z małą liczbą unikalnych wartości często jest kategoryczna.  
+Kolumna z bardzo dużą liczbą unikalnych wartości może być identyfikatorem, tekstem opisowym albo zmienną trudną do bezpośredniego użycia.
+
+## Unikalne wartości w kolumnach kategorycznych
+
+```{python}
+for col in categorical_columns:
+    print(f"\nKolumna: {col}")
+    print(df[col].unique())
+```
+
+Ten krok pozwala zobaczyć, czy w danych są niespójne kategorie.
+
+W praktycznych danych często spotkasz problemy typu:
+
+- `male`, `Male`, `M`,
+- `female`, `Female`, `F`,
+- literówki,
+- różne zapisy tej samej kategorii,
+- puste teksty zamiast wartości brakujących.
+
+## Sprawdzenie kolumn logicznych
+
+```{python}
+bool_columns = df.select_dtypes(include=["bool"]).columns.tolist()
+bool_columns
+```
+
+Kolumny logiczne można łatwo zamienić na wartości 0/1.
+
+Przykład:
+
+```{python}
+df[bool_columns].head()
+```
+
+## Przykładowa konwersja wartości logicznych
+
+```{python}
+df_bool_converted = df.copy()
+
+for col in bool_columns:
+    df_bool_converted[col] = df_bool_converted[col].astype(int)
+
+df_bool_converted[bool_columns].head()
+```
+
+## Kolumny potencjalnie nadmiarowe
+
+W zbiorze Titanic część kolumn opisuje podobne informacje.
+
+Przykłady:
+
+| Kolumna | Podobna informacja |
+|---|---|
+| `pclass` | podobna do `class` |
+| `embarked` | podobna do `embark_town` |
+| `sex` | częściowo powiązana z `who` i `adult_male` |
+| `sibsp`, `parch` | można połączyć w wielkość rodziny |
+| `alive` | powiązana bezpośrednio ze zmienną docelową `survived` |
+
+Szczególnie ważna jest kolumna `alive`.
+
+```{python}
+pd.crosstab(df["survived"], df["alive"])
+```
+
+Kolumna `alive` bezpośrednio zdradza odpowiedź, którą model ma przewidywać.  
+To jest przykład tzw. **data leakage**, czyli wycieku informacji z przyszłości albo z etykiety do cech modelu.
+
+Takiej kolumny nie wolno używać jako cechy wejściowej.
+
+## Data leakage
+
+::: {.callout-warning}
+Data leakage występuje wtedy, gdy do modelu trafia informacja, której nie powinien znać w momencie predykcji.
+:::
+
+W naszym przypadku:
+
+- `survived` jest zmienną docelową,
+- `alive` mówi praktycznie to samo innymi słowami,
+- użycie `alive` jako cechy sztucznie zawyżyłoby wynik modelu.
+
+Dlatego kolumnę `alive` usuniemy przed modelowaniem.
+
+## Propozycja kolumn do modelu
+
+Na tym etapie możemy zaproponować pierwszą wersję cech do modelowania:
+
+```{python}
+features = [
+    "pclass",
+    "sex",
+    "age",
+    "sibsp",
+    "parch",
+    "fare",
+    "embarked",
+    "alone"
+]
+
+target = "survived"
+
+features
+```
+
+To nie jest jeszcze ostateczna wersja danych.  
+To pierwsza świadoma decyzja, które kolumny mogą mieć sens dla modelu.
+
+## Przygotowanie roboczego zbioru danych
+
+```{python}
+df_model = df[features + [target]].copy()
+df_model.head()
+```
+
+## Sprawdzenie typów w zbiorze modelowym
+
+```{python}
+df_model.dtypes
+```
+
+Widzimy, że część kolumn nadal wymaga przygotowania:
+
+- `sex` trzeba zakodować,
+- `embarked` trzeba zakodować,
+- `alone` można zamienić na 0/1,
+- `age` wymaga uzupełnienia braków,
+- `embarked` może mieć braki.
+
+## Wnioski
+
+W tej części projektu:
+
+1. sprawdziliśmy typy danych,
+2. rozdzieliliśmy kolumny numeryczne i kategoryczne,
+3. sprawdziliśmy liczbę unikalnych wartości,
+4. omówiliśmy kolumny logiczne,
+5. wskazaliśmy kolumny nadmiarowe,
+6. wykryliśmy przykład data leakage,
+7. zaproponowaliśmy pierwszą listę cech do modelowania.
+
+## Co dalej?
+
+W kolejnej części przeanalizujemy **wartości odstające**.
+
+Skupimy się głównie na zmiennych liczbowych, takich jak:
+
+- `age`,
+- `fare`,
+- `sibsp`,
+- `parch`.
+
+Sprawdzimy, czy w danych znajdują się obserwacje skrajne i jak mogą wpływać na model.

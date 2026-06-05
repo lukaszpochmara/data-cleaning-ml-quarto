@@ -1,0 +1,56 @@
+---
+title: "Czyszczenie danych dla modeli Machine Learning"
+subtitle: "Praktyczny projekt portfolio w Pythonie, Pandas i scikit-learn"
+---
+
+## Cel projektu
+
+Celem tego projektu jest pokazanie pełnego procesu czyszczenia danych przed trenowaniem modelu Machine Learning.
+
+W projekcie wykorzystuję zbiór danych Titanic, aby krok po kroku przejść przez typowe problemy jakości danych:
+
+- braki danych,
+- duplikaty,
+- błędne typy danych,
+- wartości odstające,
+- zmienne kategoryczne,
+- skalowanie danych,
+- przygotowanie pipeline'u preprocessingowego,
+- porównanie działania modelu przed i po czyszczeniu danych.
+
+## Dlaczego ten projekt jest ważny?
+
+Modele Machine Learning nie uczą się „magii”. Uczą się wzorców zapisanych w danych.  
+Jeżeli dane są chaotyczne, niepełne albo źle przygotowane, model może dawać słabe lub mylące wyniki.
+
+Ten projekt pokazuje, że dobry analityk danych nie tylko trenuje model, ale przede wszystkim rozumie dane.
+
+## Narzędzia
+
+W projekcie wykorzystuję:
+
+- Python,
+- Pandas,
+- NumPy,
+- Matplotlib,
+- scikit-learn,
+- Quarto.
+
+## Struktura projektu
+
+Projekt składa się z kilku części:
+
+1. Wprowadzenie do czyszczenia danych.
+2. Przegląd zbioru Titanic.
+3. Analiza braków danych.
+4. Analiza duplikatów.
+5. Analiza typów danych.
+6. Wykrywanie wartości odstających.
+7. Kodowanie i skalowanie zmiennych.
+8. Budowa pipeline'u preprocessingowego.
+9. Porównanie modelu przed i po czyszczeniu.
+10. Wnioski końcowe.
+
+## Efekt końcowy
+
+Efektem końcowym będzie strona internetowa, którą można opublikować na GitHub Pages i dodać do portfolio data science.

@@ -1,0 +1,381 @@
+---
+title: "Model przed i po czyszczeniu danych"
+subtitle: "Jak preprocessing wpływa na wynik modelu Machine Learning"
+---
+
+## Cel tej części
+
+W tej części porównujemy dwa podejścia do trenowania modelu Machine Learning.
+
+Chcemy sprawdzić, czy uporządkowane czyszczenie i przygotowanie danych ma realny wpływ na jakość modelu.
+
+Porównamy:
+
+1. **Model bazowy** — prosty model trenowany na minimalnie przygotowanych danych.
+2. **Model po preprocessingu** — model z uzupełnianiem braków, kodowaniem kategorii i skalowaniem danych.
+
+To jest bardzo ważna część projektu, ponieważ pokazuje praktyczną wartość czyszczenia danych.
+
+## Import bibliotek
+
+```{python}
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, classification_report, confusion_matrix
+```
+
+## Wczytanie danych
+
+```{python}
+df = sns.load_dataset("titanic")
+df.head()
+```
+
+## Zmienna docelowa
+
+W tym projekcie przewidujemy, czy pasażer przeżył katastrofę Titanica.
+
+```{python}
+target = "survived"
+```
+
+Wartość:
+
+- `0` oznacza, że pasażer nie przeżył,
+- `1` oznacza, że pasażer przeżył.
+
+## Podejście 1: prosty model bazowy
+
+Najpierw budujemy bardzo prosty model.  
+Użyjemy tylko kolumn numerycznych, które wymagają najmniejszego przygotowania.
+
+```{python}
+baseline_features = ["pclass", "sibsp", "parch", "fare"]
+
+X_baseline = df[baseline_features].copy()
+y = df[target].copy()
+
+X_baseline.head()
+```
+
+Ten model nie korzysta z wielu ważnych informacji, np.:
+
+- płci pasażera,
+- wieku,
+- portu wejścia,
+- informacji, czy pasażer podróżował sam.
+
+To celowe uproszczenie.  
+Chcemy mieć punkt odniesienia.
+
+## Podział danych dla modelu bazowego
+
+```{python}
+X_train_base, X_test_base, y_train_base, y_test_base = train_test_split(
+    X_baseline,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+X_train_base.shape, X_test_base.shape
+```
+
+## Pipeline dla modelu bazowego
+
+Nawet dla prostego modelu użyjemy pipeline'u, żeby zachować porządek.
+
+```{python}
+baseline_pipeline = Pipeline(steps=[
+    ("imputer", SimpleImputer(strategy="median")),
+    ("scaler", StandardScaler()),
+    ("model", LogisticRegression(max_iter=1000))
+])
+```
+
+## Trenowanie modelu bazowego
+
+```{python}
+baseline_pipeline.fit(X_train_base, y_train_base)
+```
+
+## Predykcja modelu bazowego
+
+```{python}
+y_pred_base = baseline_pipeline.predict(X_test_base)
+y_pred_base[:10]
+```
+
+## Ocena modelu bazowego
+
+```{python}
+baseline_accuracy = accuracy_score(y_test_base, y_pred_base)
+baseline_precision = precision_score(y_test_base, y_pred_base)
+baseline_recall = recall_score(y_test_base, y_pred_base)
+baseline_f1 = f1_score(y_test_base, y_pred_base)
+
+baseline_accuracy, baseline_precision, baseline_recall, baseline_f1
+```
+
+## Raport klasyfikacji modelu bazowego
+
+```{python}
+print(classification_report(y_test_base, y_pred_base))
+```
+
+## Podejście 2: model po preprocessingu
+
+Teraz użyjemy lepiej przygotowanych danych.
+
+```{python}
+features = [
+    "pclass",
+    "sex",
+    "age",
+    "sibsp",
+    "parch",
+    "fare",
+    "embarked",
+    "alone"
+]
+
+X = df[features].copy()
+y = df[target].copy()
+
+X.head()
+```
+
+Ten model ma więcej informacji o pasażerach i korzysta z preprocessing'u.
+
+## Podział danych
+
+```{python}
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+X_train.shape, X_test.shape
+```
+
+## Podział kolumn
+
+```{python}
+numeric_features = ["pclass", "age", "sibsp", "parch", "fare"]
+categorical_features = ["sex", "embarked", "alone"]
+```
+
+## Pipeline dla zmiennych numerycznych
+
+```{python}
+numeric_transformer = Pipeline(steps=[
+    ("imputer", SimpleImputer(strategy="median")),
+    ("scaler", StandardScaler())
+])
+```
+
+## Pipeline dla zmiennych kategorycznych
+
+```{python}
+categorical_transformer = Pipeline(steps=[
+    ("imputer", SimpleImputer(strategy="most_frequent")),
+    ("encoder", OneHotEncoder(handle_unknown="ignore"))
+])
+```
+
+## Połączenie preprocessing'u
+
+```{python}
+preprocessor = ColumnTransformer(
+    transformers=[
+        ("num", numeric_transformer, numeric_features),
+        ("cat", categorical_transformer, categorical_features)
+    ]
+)
+```
+
+## Pipeline końcowy
+
+```{python}
+clean_pipeline = Pipeline(steps=[
+    ("preprocessor", preprocessor),
+    ("model", LogisticRegression(max_iter=1000))
+])
+```
+
+## Trenowanie modelu po preprocessingu
+
+```{python}
+clean_pipeline.fit(X_train, y_train)
+```
+
+## Predykcja
+
+```{python}
+y_pred_clean = clean_pipeline.predict(X_test)
+y_pred_clean[:10]
+```
+
+## Ocena modelu po preprocessingu
+
+```{python}
+clean_accuracy = accuracy_score(y_test, y_pred_clean)
+clean_precision = precision_score(y_test, y_pred_clean)
+clean_recall = recall_score(y_test, y_pred_clean)
+clean_f1 = f1_score(y_test, y_pred_clean)
+
+clean_accuracy, clean_precision, clean_recall, clean_f1
+```
+
+## Raport klasyfikacji modelu po preprocessingu
+
+```{python}
+print(classification_report(y_test, y_pred_clean))
+```
+
+## Porównanie wyników
+
+```{python}
+results = pd.DataFrame({
+    "model": ["Model bazowy", "Model po czyszczeniu"],
+    "accuracy": [baseline_accuracy, clean_accuracy],
+    "precision": [baseline_precision, clean_precision],
+    "recall": [baseline_recall, clean_recall],
+    "f1_score": [baseline_f1, clean_f1]
+})
+
+results
+```
+
+## Wizualizacja porównania
+
+```{python}
+results_melted = results.melt(
+    id_vars="model",
+    value_vars=["accuracy", "precision", "recall", "f1_score"],
+    var_name="metric",
+    value_name="score"
+)
+
+plt.figure(figsize=(9, 5))
+sns.barplot(data=results_melted, x="metric", y="score", hue="model")
+
+plt.title("Porównanie modelu bazowego i modelu po czyszczeniu danych")
+plt.ylim(0, 1)
+plt.ylabel("Wynik")
+plt.xlabel("Metryka")
+plt.legend(title="Model")
+plt.show()
+```
+
+## Macierz pomyłek dla modelu bazowego
+
+```{python}
+cm_base = confusion_matrix(y_test_base, y_pred_base)
+
+plt.figure(figsize=(5, 4))
+sns.heatmap(cm_base, annot=True, fmt="d", cmap="Blues")
+
+plt.title("Macierz pomyłek — model bazowy")
+plt.xlabel("Predykcja")
+plt.ylabel("Wartość rzeczywista")
+plt.show()
+```
+
+## Macierz pomyłek dla modelu po czyszczeniu
+
+```{python}
+cm_clean = confusion_matrix(y_test, y_pred_clean)
+
+plt.figure(figsize=(5, 4))
+sns.heatmap(cm_clean, annot=True, fmt="d", cmap="Greens")
+
+plt.title("Macierz pomyłek — model po czyszczeniu danych")
+plt.xlabel("Predykcja")
+plt.ylabel("Wartość rzeczywista")
+plt.show()
+```
+
+## Interpretacja wyników
+
+Model bazowy wykorzystuje tylko kilka prostych cech numerycznych.  
+Jego wynik pokazuje, jak działa model przy ograniczonej informacji o pasażerach.
+
+Model po czyszczeniu danych korzysta z większej liczby cech oraz pełnego preprocessing'u:
+
+- uzupełniania braków,
+- skalowania zmiennych liczbowych,
+- kodowania zmiennych kategorycznych,
+- zabezpieczenia przed nieznanymi kategoriami.
+
+Dzięki temu model otrzymuje dane w lepszej i bardziej kompletnej postaci.
+
+## Co oznacza różnica wyników?
+
+Jeżeli model po czyszczeniu osiąga lepszy wynik, oznacza to, że preprocessing pomógł modelowi wykorzystać ważne informacje ukryte w danych.
+
+Jeżeli różnica jest niewielka, to też jest wartościowy wniosek.  
+Oznacza to, że sam preprocessing nie zawsze gwarantuje ogromny wzrost jakości, ale poprawia porządek, bezpieczeństwo i powtarzalność procesu.
+
+W projekcie portfolio ważne jest nie tylko to, żeby wynik był jak najwyższy.  
+Ważniejsze jest pokazanie świadomego procesu analitycznego.
+
+## Dlaczego nie gonimy ślepo za accuracy?
+
+Accuracy jest przydatną metryką, ale nie zawsze wystarcza.
+
+W klasyfikacji warto sprawdzać też:
+
+- `precision`,
+- `recall`,
+- `f1-score`,
+- macierz pomyłek.
+
+Dzięki temu lepiej rozumiemy, jakie błędy popełnia model.
+
+## Decyzja końcowa
+
+W dalszym projekcie jako lepsze podejście uznajemy model z pipeline'em preprocessingowym.
+
+::: {.callout-tip}
+Największą wartością projektu nie jest sam wynik modelu, ale pokazanie uporządkowanego procesu: od surowych danych do gotowego pipeline'u ML.
+:::
+
+## Wnioski
+
+W tej części projektu:
+
+1. zbudowaliśmy prosty model bazowy,
+2. zbudowaliśmy model po czyszczeniu i preprocessing'u,
+3. porównaliśmy accuracy, precision, recall i F1-score,
+4. pokazaliśmy wyniki na wykresie,
+5. porównaliśmy macierze pomyłek,
+6. wyjaśniliśmy, dlaczego preprocessing ma znaczenie,
+7. podkreśliliśmy wartość pipeline'u w projekcie ML.
+
+## Co dalej?
+
+W ostatniej części przygotujemy **wnioski końcowe**.
+
+Podsumujemy:
+
+- czego nauczył nas projekt,
+- jakie problemy jakości danych wykryliśmy,
+- jakie decyzje analityczne podjęliśmy,
+- jak można rozbudować projekt,
+- jak opisać go w portfolio.

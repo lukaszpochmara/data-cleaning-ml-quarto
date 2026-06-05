@@ -1,0 +1,42 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Czyszczenie danych dla modeli ML"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Strona główna
+      - href: introduction.qmd
+        text: Wprowadzenie
+      - href: dataset-overview.qmd
+        text: Przegląd danych
+      - href: missing-values.qmd
+        text: Braki danych
+      - href: duplicates.qmd
+        text: Duplikaty
+      - href: data-types.qmd
+        text: Typy danych
+      - href: outliers.qmd
+        text: Wartości odstające
+      - href: encoding-scaling.qmd
+        text: Kodowanie i skalowanie
+      - href: ml-pipeline.qmd
+        text: Pipeline ML
+      - href: model-comparison.qmd
+        text: Model przed i po
+      - href: conclusions.qmd
+        text: Wnioski
+
+        
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-location: left
+    toc-depth: 3
+    number-sections: true
+    code-fold: true
+    code-tools: true

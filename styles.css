@@ -1,0 +1,26 @@
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+}
+
+.navbar {
+  font-size: 0.95rem;
+}
+
+code {
+  font-size: 0.95em;
+}
+
+.callout {
+  border-radius: 10px;
+}
+
+.cell-output {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 0.5rem;
+}

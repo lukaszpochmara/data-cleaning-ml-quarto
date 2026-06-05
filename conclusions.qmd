@@ -1,0 +1,170 @@
+---
+title: "Wnioski końcowe"
+subtitle: "Podsumowanie projektu czyszczenia danych dla modeli Machine Learning"
+---
+
+## Cel projektu
+
+Celem projektu było pokazanie pełnego procesu przygotowania danych do modelowania Machine Learning na przykładzie zbioru Titanic.
+
+Projekt nie skupiał się wyłącznie na samym trenowaniu modelu.  
+Najważniejszym elementem było pokazanie, jak świadomie przejść od surowych danych do uporządkowanego pipeline'u ML.
+
+## Co zostało wykonane?
+
+W projekcie wykonano kilka etapów pracy z danymi:
+
+1. wczytanie i pierwszy przegląd danych,
+2. analiza braków danych,
+3. analiza duplikatów,
+4. sprawdzenie typów danych,
+5. analiza wartości odstających,
+6. kodowanie zmiennych kategorycznych,
+7. skalowanie zmiennych numerycznych,
+8. budowa pipeline'u preprocessingowego,
+9. porównanie modelu bazowego z modelem po czyszczeniu danych.
+
+## Najważniejsze problemy jakości danych
+
+W zbiorze Titanic wykryto kilka typowych problemów, które często pojawiają się w prawdziwych projektach analitycznych.
+
+| Problem | Przykład | Decyzja |
+|---|---|---|
+| Braki danych | `age`, `embarked`, `deck` | uzupełnienie lub usunięcie kolumn |
+| Zmienne kategoryczne | `sex`, `embarked`, `alone` | One-Hot Encoding |
+| Różne skale wartości | `fare`, `age`, `pclass` | StandardScaler |
+| Wartości odstające | wysokie wartości `fare` | analiza i dokumentacja |
+| Data leakage | `alive` | usunięcie z cech modelu |
+| Nadmiarowe informacje | `embark_town`, `class` | świadomy wybór cech |
+
+## Najważniejsze decyzje analityczne
+
+W projekcie nie usuwano danych automatycznie.  
+Każda decyzja była oparta na interpretacji problemu.
+
+Najważniejsze decyzje:
+
+- kolumnę `deck` uznano za zbyt problematyczną ze względu na dużą liczbę braków,
+- braki w `age` uzupełniono medianą,
+- braki w `embarked` uzupełniono najczęstszą wartością,
+- kolumnę `alive` wykluczono ze względu na data leakage,
+- wartości odstające w `fare` nie zostały automatycznie usunięte,
+- zmienne tekstowe zakodowano przez One-Hot Encoding,
+- preprocessing przeniesiono do pipeline'u scikit-learn.
+
+## Dlaczego pipeline jest ważny?
+
+Pipeline pozwala zapisać cały proces przygotowania danych w jednym uporządkowanym obiekcie.
+
+W projekcie wykorzystano:
+
+- `SimpleImputer`,
+- `StandardScaler`,
+- `OneHotEncoder`,
+- `ColumnTransformer`,
+- `Pipeline`,
+- `LogisticRegression`.
+
+Dzięki temu proces jest:
+
+- powtarzalny,
+- czytelny,
+- bezpieczniejszy przed data leakage,
+- łatwiejszy do rozbudowy,
+- bardziej profesjonalny.
+
+## Wniosek z porównania modeli
+
+Porównanie modelu bazowego i modelu po preprocessingu pokazało, że jakość przygotowania danych ma znaczenie.
+
+Model bazowy korzystał tylko z kilku prostych zmiennych liczbowych.  
+Model po czyszczeniu danych wykorzystywał więcej informacji i pełny pipeline preprocessingowy.
+
+Najważniejszy wniosek:
+
+::: {.callout-tip}
+Czyszczenie danych nie jest dodatkiem do Machine Learningu. Jest fundamentem, od którego zależy jakość całego procesu modelowania.
+:::
+
+## Czego uczy ten projekt?
+
+Ten projekt pokazuje, że początkujący data scientist powinien umieć nie tylko uruchomić model, ale też:
+
+- zrozumieć strukturę danych,
+- rozpoznać problemy jakości danych,
+- dobrać odpowiednią metodę czyszczenia,
+- uzasadnić decyzje analityczne,
+- unikać data leakage,
+- przygotować dane w sposób powtarzalny,
+- porównać wynik modelu przed i po preprocessingu.
+
+## Jak można rozbudować projekt?
+
+Projekt można rozwinąć w kilku kierunkach.
+
+### 1. Dodatkowe modele
+
+Można porównać więcej algorytmów:
+
+- Decision Tree,
+- Random Forest,
+- Gradient Boosting,
+- KNN,
+- SVM,
+- XGBoost.
+
+### 2. Walidacja krzyżowa
+
+Zamiast pojedynczego podziału train-test można użyć cross-validation.
+
+Dzięki temu wynik modelu będzie stabilniejszy i mniej zależny od jednego losowego podziału danych.
+
+### 3. Strojenie hiperparametrów
+
+Można dodać:
+
+- `GridSearchCV`,
+- `RandomizedSearchCV`.
+
+To pozwoli dobrać lepsze parametry modelu.
+
+### 4. Feature engineering
+
+Można stworzyć nowe cechy, np.:
+
+```text
+family_size = sibsp + parch + 1
+is_child = age < 18
+fare_log = log(1 + fare)
+```
+
+Takie cechy mogą pomóc modelowi lepiej uchwycić zależności w danych.
+
+### 5. Aplikacja Streamlit
+
+Projekt można rozbudować o prostą aplikację Streamlit, w której użytkownik wpisuje dane pasażera, a model przewiduje prawdopodobieństwo przeżycia.
+
+To byłby bardzo dobry dodatek do portfolio.
+
+## Portfolio summary
+
+Ten projekt pokazuje praktyczne kompetencje z obszaru data science:
+
+| Obszar | Umiejętność |
+|---|---|
+| Python | praca z Pandas, NumPy i scikit-learn |
+| EDA | przegląd danych i analiza jakości |
+| Data Cleaning | braki, duplikaty, typy, outliery |
+| ML Preprocessing | kodowanie, skalowanie, imputacja |
+| Modeling | klasyfikacja binarna |
+| Evaluation | accuracy, precision, recall, F1-score |
+| Reporting | dokumentowanie decyzji w Quarto |
+| Portfolio | publikowalna strona internetowa |
+
+## Końcowy wniosek
+
+Najważniejsza lekcja z projektu jest prosta:
+
+Modele Machine Learning są tak dobre, jak dane, na których się uczą.
+
+Dlatego profesjonalny proces ML powinien zaczynać się od dokładnego zrozumienia i przygotowania danych, a dopiero później przechodzić do trenowania modeli.

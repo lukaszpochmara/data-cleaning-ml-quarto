@@ -1,0 +1,176 @@
+---
+title: "Przegląd zbioru danych"
+subtitle: "Pierwsze spojrzenie na dane Titanic przed czyszczeniem"
+---
+
+## Cel tej części
+
+W tej części projektu wczytujemy zbiór danych Titanic i wykonujemy pierwszą analizę jakości danych.
+
+Na tym etapie nie poprawiamy jeszcze danych.  
+Najpierw chcemy zrozumieć:
+
+- ile mamy obserwacji,
+- jakie mamy kolumny,
+- jakie są typy danych,
+- gdzie występują braki,
+- które zmienne mogą być przydatne do modelowania,
+- jakie problemy jakości danych widać już na początku.
+
+## Import bibliotek
+
+```{python}
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+```
+
+## Wczytanie danych
+
+```{python}
+df = sns.load_dataset("titanic")
+df.head()
+```
+
+## Rozmiar zbioru danych
+
+```{python}
+df.shape
+```
+
+Zbiór danych zawiera pasażerów Titanica oraz informacje opisujące ich cechy, takie jak płeć, wiek, klasa biletu, cena biletu oraz informacja, czy dana osoba przeżyła katastrofę.
+
+## Lista kolumn
+
+```{python}
+df.columns
+```
+
+W zbiorze znajdują się zarówno zmienne numeryczne, jak i kategoryczne.  
+To oznacza, że przed trenowaniem modelu będziemy musieli wykonać kilka kroków preprocessingowych.
+
+## Podstawowe informacje o danych
+
+```{python}
+df.info()
+```
+
+Na podstawie `df.info()` możemy ocenić:
+
+- liczbę wartości niepustych w każdej kolumnie,
+- typ danych,
+- potencjalne kolumny z brakami,
+- kolumny tekstowe wymagające kodowania.
+
+## Podstawowe statystyki opisowe
+
+```{python}
+df.describe()
+```
+
+Statystyki opisowe pomagają szybko zobaczyć zakres wartości liczbowych.
+
+Na tym etapie warto zwrócić uwagę na:
+
+- minimalny i maksymalny wiek pasażerów,
+- rozkład ceny biletu `fare`,
+- średnie wartości zmiennych liczbowych,
+- potencjalnie nietypowe wartości.
+
+## Statystyki dla zmiennych tekstowych
+
+```{python}
+df.describe(include="object")
+```
+
+Ta tabela pokazuje podstawowe informacje o kolumnach tekstowych, takie jak liczba unikalnych wartości oraz najczęściej występująca wartość.
+
+## Sprawdzenie braków danych
+
+```{python}
+missing_values = df.isna().sum().sort_values(ascending=False)
+missing_values
+```
+
+## Procent braków danych
+
+```{python}
+missing_percent = (df.isna().mean() * 100).sort_values(ascending=False)
+missing_percent
+```
+
+To bardzo ważny moment analizy.  
+Nie każda kolumna z brakami powinna być traktowana tak samo.
+
+Przykładowo:
+
+- kilka braków można często uzupełnić,
+- duża liczba braków może oznaczać, że kolumna jest trudna do użycia,
+- czasami sam fakt braku informacji może mieć znaczenie analityczne.
+
+## Wizualizacja braków danych
+
+```{python}
+missing_percent[missing_percent > 0].plot(kind="bar", figsize=(8, 4))
+plt.title("Procent braków danych w kolumnach")
+plt.ylabel("Procent braków")
+plt.xlabel("Kolumna")
+plt.xticks(rotation=45)
+plt.show()
+```
+
+## Sprawdzenie duplikatów
+
+```{python}
+df.duplicated().sum()
+```
+
+Duplikaty mogą zniekształcić analizę i modelowanie.  
+Jeżeli ten sam pasażer pojawiłby się kilka razy, model mógłby nadmiernie „uczyć się” tej samej obserwacji.
+
+## Sprawdzenie typów danych
+
+```{python}
+df.dtypes
+```
+
+Typy danych są ważne, ponieważ modele Machine Learning nie przyjmują bezpośrednio tekstu.  
+Kolumny kategoryczne, takie jak `sex`, `embarked`, `class` czy `who`, trzeba będzie później zakodować.
+
+## Liczba unikalnych wartości w kolumnach
+
+```{python}
+df.nunique().sort_values()
+```
+
+Ta analiza pomaga rozpoznać:
+
+- zmienne binarne,
+- zmienne kategoryczne,
+- zmienne z dużą liczbą unikalnych wartości,
+- kolumny, które mogą być mniej przydatne w modelowaniu.
+
+## Pierwsze wnioski
+
+Na podstawie pierwszego przeglądu danych widzimy, że zbiór Titanic wymaga czyszczenia przed użyciem w modelu Machine Learning.
+
+Najważniejsze problemy to:
+
+1. Występują braki danych.
+2. Dane zawierają zmienne tekstowe i kategoryczne.
+3. Niektóre kolumny mogą być nadmiarowe albo trudne do wykorzystania.
+4. Zmienna `fare` może wymagać sprawdzenia wartości odstających.
+5. Przed trenowaniem modelu trzeba przygotować dane w uporządkowany sposób.
+
+## Co dalej?
+
+W następnej części przeanalizujemy dokładnie **braki danych**.
+
+Sprawdzimy:
+
+- w których kolumnach występują,
+- jaki mają udział procentowy,
+- czy można je uzupełnić,
+- które kolumny warto zostawić,
+- które kolumny warto usunąć lub przekształcić.

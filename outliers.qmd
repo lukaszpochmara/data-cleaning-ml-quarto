@@ -1,0 +1,291 @@
+---
+title: "Wartości odstające"
+subtitle: "Jak wykrywać obserwacje skrajne i podejmować decyzje przed modelowaniem ML"
+---
+
+## Cel tej części
+
+Wartości odstające to obserwacje, które wyraźnie różnią się od większości danych.
+
+Mogą oznaczać:
+
+- prawdziwe, ale rzadkie przypadki,
+- błędy pomiaru,
+- błędy wpisywania danych,
+- nietypowe zachowania użytkowników,
+- obserwacje, które mogą silnie wpływać na model.
+
+W tej części sprawdzimy wartości odstające w zmiennych liczbowych zbioru Titanic.
+
+Skupimy się na kolumnach:
+
+- `age`,
+- `fare`,
+- `sibsp`,
+- `parch`.
+
+## Import bibliotek
+
+```{python}
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+```
+
+## Wczytanie danych
+
+```{python}
+df = sns.load_dataset("titanic")
+df.head()
+```
+
+## Wybór kolumn numerycznych
+
+```{python}
+numeric_columns = ["age", "fare", "sibsp", "parch"]
+df[numeric_columns].describe()
+```
+
+Statystyki opisowe pozwalają szybko sprawdzić zakres wartości.
+
+Na tym etapie warto zwrócić uwagę na:
+
+- wartości minimalne,
+- wartości maksymalne,
+- medianę,
+- różnicę między średnią a medianą,
+- potencjalnie bardzo wysokie wartości.
+
+## Wykres pudełkowy dla wieku
+
+```{python}
+plt.figure(figsize=(8, 4))
+sns.boxplot(x=df["age"])
+plt.title("Wartości odstające w kolumnie age")
+plt.xlabel("Wiek")
+plt.show()
+```
+
+Wiek może zawierać wartości skrajne, ale sam fakt, że ktoś był bardzo młody albo bardzo stary, nie oznacza błędu.
+
+W danych Titanic takie wartości mogą być prawdziwymi obserwacjami.
+
+## Wykres pudełkowy dla ceny biletu
+
+```{python}
+plt.figure(figsize=(8, 4))
+sns.boxplot(x=df["fare"])
+plt.title("Wartości odstające w kolumnie fare")
+plt.xlabel("Cena biletu")
+plt.show()
+```
+
+Kolumna `fare` zwykle ma wyraźnie prawostronny rozkład.  
+Większość pasażerów zapłaciła relatywnie niską cenę, ale część biletów była bardzo droga.
+
+To nie musi być błąd. Może oznaczać pasażerów z wyższej klasy.
+
+## Histogram ceny biletu
+
+```{python}
+plt.figure(figsize=(8, 4))
+sns.histplot(df["fare"], bins=30, kde=True)
+plt.title("Rozkład ceny biletu")
+plt.xlabel("Cena biletu")
+plt.ylabel("Liczba pasażerów")
+plt.show()
+```
+
+Histogram pomaga zobaczyć, czy rozkład jest symetryczny, czy skośny.
+
+W przypadku `fare` widzimy zwykle silną skośność prawostronną.
+
+## Metoda IQR
+
+Jedną z popularnych metod wykrywania wartości odstających jest metoda IQR.
+
+IQR to rozstęp międzykwartylowy:
+
+```text
+IQR = Q3 - Q1
+```
+
+Za wartości odstające często uznaje się obserwacje poniżej lub powyżej progów:
+
+```text
+dolny próg = Q1 - 1.5 * IQR
+górny próg = Q3 + 1.5 * IQR
+```
+
+## Funkcja do wykrywania wartości odstających
+
+```{python}
+def detect_outliers_iqr(data, column):
+    q1 = data[column].quantile(0.25)
+    q3 = data[column].quantile(0.75)
+    iqr = q3 - q1
+
+    lower_bound = q1 - 1.5 * iqr
+    upper_bound = q3 + 1.5 * iqr
+
+    outliers = data[(data[column] < lower_bound) | (data[column] > upper_bound)]
+
+    return lower_bound, upper_bound, outliers
+```
+
+## Wartości odstające w kolumnie `fare`
+
+```{python}
+lower_fare, upper_fare, fare_outliers = detect_outliers_iqr(df, "fare")
+
+lower_fare, upper_fare, fare_outliers.shape
+```
+
+## Podgląd obserwacji odstających dla `fare`
+
+```{python}
+fare_outliers[["survived", "pclass", "sex", "age", "fare", "class", "embarked"]].head(10)
+```
+
+Wysokie wartości `fare` mogą być związane z klasą biletu.  
+Dlatego nie należy ich usuwać automatycznie.
+
+## Wartości odstające w kolumnie `age`
+
+```{python}
+df_age_notna = df.dropna(subset=["age"])
+
+lower_age, upper_age, age_outliers = detect_outliers_iqr(df_age_notna, "age")
+
+lower_age, upper_age, age_outliers.shape
+```
+
+## Podgląd obserwacji odstających dla `age`
+
+```{python}
+age_outliers[["survived", "pclass", "sex", "age", "fare", "class"]].head(10)
+```
+
+W przypadku wieku wartości odstające mogą oznaczać bardzo młodych albo starszych pasażerów.  
+To są ważne informacje, a niekoniecznie błędy.
+
+## Analiza kilku kolumn jednocześnie
+
+```{python}
+outlier_summary = []
+
+for col in numeric_columns:
+    temp_df = df.dropna(subset=[col])
+    lower, upper, outliers = detect_outliers_iqr(temp_df, col)
+
+    outlier_summary.append({
+        "column": col,
+        "lower_bound": lower,
+        "upper_bound": upper,
+        "outlier_count": outliers.shape[0],
+        "outlier_percent": outliers.shape[0] / temp_df.shape[0] * 100
+    })
+
+outlier_summary = pd.DataFrame(outlier_summary)
+outlier_summary
+```
+
+Ta tabela pozwala porównać, w których kolumnach wartości odstające są największym problemem.
+
+## Wizualizacja liczby wartości odstających
+
+```{python}
+plt.figure(figsize=(8, 4))
+sns.barplot(data=outlier_summary, x="column", y="outlier_percent")
+plt.title("Procent wartości odstających według metody IQR")
+plt.xlabel("Kolumna")
+plt.ylabel("Procent wartości odstających")
+plt.show()
+```
+
+## Czy usuwać wartości odstające?
+
+Nie zawsze.
+
+W tym projekcie przyjmujemy ostrożną decyzję:
+
+::: {.callout-note}
+Nie usuwamy automatycznie wartości odstających, ponieważ mogą reprezentować prawdziwe i ważne przypadki.
+:::
+
+W szczególności:
+
+- wysoka cena biletu może oznaczać pasażera pierwszej klasy,
+- bardzo młody wiek może oznaczać dziecko,
+- duża liczba członków rodziny może być istotna dla przeżywalności.
+
+## Alternatywa: transformacja zmiennej `fare`
+
+Zamiast usuwać wysokie wartości `fare`, możemy zastosować transformację logarytmiczną.
+
+```{python}
+df_transformed = df.copy()
+df_transformed["fare_log"] = np.log1p(df_transformed["fare"])
+
+df_transformed[["fare", "fare_log"]].head()
+```
+
+`np.log1p()` oznacza:
+
+```text
+log(1 + x)
+```
+
+Dzięki temu możemy bezpiecznie przekształcić także wartości równe zero.
+
+## Porównanie rozkładu przed i po transformacji
+
+```{python}
+plt.figure(figsize=(8, 4))
+sns.histplot(df_transformed["fare"], bins=30, kde=True)
+plt.title("Rozkład fare przed transformacją")
+plt.xlabel("Fare")
+plt.ylabel("Liczba pasażerów")
+plt.show()
+```
+
+```{python}
+plt.figure(figsize=(8, 4))
+sns.histplot(df_transformed["fare_log"], bins=30, kde=True)
+plt.title("Rozkład fare po transformacji logarytmicznej")
+plt.xlabel("log(1 + fare)")
+plt.ylabel("Liczba pasażerów")
+plt.show()
+```
+
+Transformacja logarytmiczna zmniejsza wpływ bardzo wysokich wartości i może pomóc niektórym modelom.
+
+## Decyzja analityczna
+
+W tym projekcie:
+
+| Zmienna | Problem | Decyzja |
+|---|---|---|
+| `age` | wartości skrajne, ale realistyczne | nie usuwamy |
+| `fare` | silnie skośny rozkład | rozważamy transformację logarytmiczną |
+| `sibsp` | większe rodziny | nie usuwamy |
+| `parch` | większe rodziny | nie usuwamy |
+
+## Wnioski
+
+W tej części projektu:
+
+1. sprawdziliśmy statystyki opisowe zmiennych liczbowych,
+2. wykonaliśmy wykresy pudełkowe,
+3. użyliśmy metody IQR,
+4. policzyliśmy liczbę i procent wartości odstających,
+5. przeanalizowaliśmy przykładowe obserwacje skrajne,
+6. zdecydowaliśmy, że nie usuwamy outlierów automatycznie,
+7. pokazaliśmy transformację logarytmiczną zmiennej `fare`.
+
+## Co dalej?
+
+W kolejnej części zajmiemy się **kodowaniem zmiennych kategorycznych i skalowaniem danych**.
+
+To będzie bardzo ważny krok przed modelem Machine Learning, ponieważ większość algorytmów nie przyjmuje bezpośrednio tekstu.

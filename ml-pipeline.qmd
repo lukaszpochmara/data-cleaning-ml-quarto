@@ -1,0 +1,298 @@
+---
+title: "Pipeline preprocessingowy dla ML"
+subtitle: "Jak zbudować uporządkowany i bezpieczny proces przygotowania danych w scikit-learn"
+---
+
+## Cel tej części
+
+W poprzedniej części przygotowywaliśmy dane ręcznie:
+
+- uzupełnialiśmy braki,
+- kodowaliśmy kategorie,
+- skalowaliśmy liczby,
+- łączyliśmy tabele.
+
+To było dobre do nauki, ale w prawdziwym projekcie lepiej użyć pipeline'u.
+
+Pipeline pozwala uporządkować cały proces przygotowania danych i połączyć go z modelem Machine Learning.
+
+Dzięki temu:
+
+- kod jest krótszy,
+- proces jest powtarzalny,
+- łatwiej uniknąć błędów,
+- zmniejszamy ryzyko data leakage,
+- łatwiej testować różne modele.
+
+## Import bibliotek
+
+```{python}
+import pandas as pd
+import numpy as np
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+```
+
+## Wczytanie danych
+
+```{python}
+df = sns.load_dataset("titanic")
+df.head()
+```
+
+## Wybór zmiennych
+
+Wybieramy te same zmienne, które omawialiśmy wcześniej.
+
+```{python}
+features = [
+    "pclass",
+    "sex",
+    "age",
+    "sibsp",
+    "parch",
+    "fare",
+    "embarked",
+    "alone"
+]
+
+target = "survived"
+
+X = df[features].copy()
+y = df[target].copy()
+
+X.head()
+```
+
+## Podział na dane treningowe i testowe
+
+```{python}
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+X_train.shape, X_test.shape
+```
+
+## Podział kolumn według typu
+
+```{python}
+numeric_features = ["pclass", "age", "sibsp", "parch", "fare"]
+categorical_features = ["sex", "embarked", "alone"]
+
+numeric_features, categorical_features
+```
+
+Kolumnę `alone` traktujemy tutaj jako zmienną kategoryczną/logiczno-binarną.  
+Pipeline sam ją odpowiednio zakoduje.
+
+## Pipeline dla zmiennych numerycznych
+
+Dla kolumn numerycznych wykonamy dwa kroki:
+
+1. uzupełnienie braków medianą,
+2. skalowanie wartości.
+
+```{python}
+numeric_transformer = Pipeline(steps=[
+    ("imputer", SimpleImputer(strategy="median")),
+    ("scaler", StandardScaler())
+])
+```
+
+## Pipeline dla zmiennych kategorycznych
+
+Dla kolumn kategorycznych wykonamy:
+
+1. uzupełnienie braków najczęstszą wartością,
+2. kodowanie One-Hot Encoding.
+
+```{python}
+categorical_transformer = Pipeline(steps=[
+    ("imputer", SimpleImputer(strategy="most_frequent")),
+    ("encoder", OneHotEncoder(handle_unknown="ignore"))
+])
+```
+
+## Połączenie preprocessing'u
+
+Do połączenia transformacji używamy `ColumnTransformer`.
+
+```{python}
+preprocessor = ColumnTransformer(
+    transformers=[
+        ("num", numeric_transformer, numeric_features),
+        ("cat", categorical_transformer, categorical_features)
+    ]
+)
+```
+
+To oznacza:
+
+- kolumny numeryczne przechodzą przez `numeric_transformer`,
+- kolumny kategoryczne przechodzą przez `categorical_transformer`,
+- wszystko zostaje połączone w jedną macierz cech.
+
+## Dodanie modelu do pipeline'u
+
+Teraz łączymy preprocessing z modelem.
+
+Na start używamy regresji logistycznej, bo to prosty i dobry model bazowy do klasyfikacji.
+
+```{python}
+model_pipeline = Pipeline(steps=[
+    ("preprocessor", preprocessor),
+    ("model", LogisticRegression(max_iter=1000))
+])
+```
+
+## Trenowanie pipeline'u
+
+```{python}
+model_pipeline.fit(X_train, y_train)
+```
+
+W tym jednym poleceniu dzieje się kilka rzeczy:
+
+1. `SimpleImputer` uczy się mediany i najczęstszych wartości na danych treningowych.
+2. `StandardScaler` uczy się średnich i odchyleń standardowych na danych treningowych.
+3. `OneHotEncoder` uczy się kategorii na danych treningowych.
+4. Dane są transformowane.
+5. Model jest trenowany.
+
+To wszystko dzieje się w uporządkowany i bezpieczny sposób.
+
+## Predykcja na danych testowych
+
+```{python}
+y_pred = model_pipeline.predict(X_test)
+y_pred[:10]
+```
+
+## Ocena modelu
+
+```{python}
+accuracy = accuracy_score(y_test, y_pred)
+accuracy
+```
+
+Accuracy mówi, jaki procent predykcji był poprawny.
+
+## Raport klasyfikacji
+
+```{python}
+print(classification_report(y_test, y_pred))
+```
+
+Raport klasyfikacji pokazuje:
+
+| Metryka | Znaczenie |
+|---|---|
+| `precision` | ile przewidywań danej klasy było poprawnych |
+| `recall` | ile rzeczywistych przypadków danej klasy model wykrył |
+| `f1-score` | średnia harmoniczna precision i recall |
+| `support` | liczba przykładów danej klasy |
+
+## Macierz pomyłek
+
+```{python}
+cm = confusion_matrix(y_test, y_pred)
+cm
+```
+
+Macierz pomyłek pokazuje, ile przypadków model sklasyfikował poprawnie i błędnie.
+
+```{python}
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+plt.figure(figsize=(5, 4))
+sns.heatmap(cm, annot=True, fmt="d", cmap="Blues")
+
+plt.title("Macierz pomyłek")
+plt.xlabel("Predykcja modelu")
+plt.ylabel("Wartość rzeczywista")
+plt.show()
+```
+
+## Dlaczego pipeline jest lepszy niż ręczne czyszczenie?
+
+Pipeline ma kilka dużych zalet.
+
+| Problem | Ręczne podejście | Pipeline |
+|---|---|---|
+| Powtarzalność | łatwo coś pominąć | kroki są zapisane w jednym obiekcie |
+| Data leakage | większe ryzyko | transformacje uczą się tylko na treningu |
+| Czytelność | dużo rozproszonych komend | jeden spójny proces |
+| Testowanie modeli | więcej ręcznej pracy | można łatwo podmienić model |
+| Wdrożenie | trudniejsze | łatwiej zapisać i użyć ponownie |
+
+## Sprawdzenie struktury pipeline'u
+
+```{python}
+model_pipeline
+```
+
+To pozwala zobaczyć cały proces:
+
+```text
+dane surowe -> preprocessing -> model -> predykcja
+```
+
+## Pobranie nazw cech po One-Hot Encoding
+
+Warto wiedzieć, jakie kolumny powstały po transformacji.
+
+```{python}
+encoded_cat_features = (
+    model_pipeline
+    .named_steps["preprocessor"]
+    .named_transformers_["cat"]
+    .named_steps["encoder"]
+    .get_feature_names_out(categorical_features)
+)
+
+encoded_cat_features
+```
+
+## Lista finalnych cech po preprocessingu
+
+```{python}
+final_features = numeric_features + encoded_cat_features.tolist()
+final_features
+```
+
+## Wnioski
+
+W tej części projektu:
+
+1. zbudowaliśmy osobny pipeline dla zmiennych numerycznych,
+2. zbudowaliśmy osobny pipeline dla zmiennych kategorycznych,
+3. połączyliśmy je za pomocą `ColumnTransformer`,
+4. dodaliśmy model `LogisticRegression`,
+5. wytrenowaliśmy cały pipeline jednym poleceniem,
+6. wykonaliśmy predykcję,
+7. oceniliśmy model na danych testowych,
+8. pokazaliśmy, dlaczego pipeline jest lepszy od ręcznego preprocessingu.
+
+## Co dalej?
+
+W kolejnej części porównamy dwa podejścia:
+
+1. model trenowany na bardzo prostych, słabo przygotowanych danych,
+2. model trenowany po uporządkowanym czyszczeniu i preprocessing'u.
+
+Dzięki temu pokażemy, jak jakość przygotowania danych wpływa na wynik modelu Machine Learning.

@@ -1,0 +1,35 @@
+{
+  "dataset-overview.qmd": {
+    "dataset-overview.html": "dda2dabb"
+  },
+  "index.qmd": {
+    "index.html": "5d7566dd"
+  },
+  "introduction.qmd": {
+    "introduction.html": "710c1b29"
+  },
+  "missing-values.qmd": {
+    "missing-values.html": "9cdd3483"
+  },
+  "conclusions.qmd": {
+    "conclusions.html": "e639fbfd"
+  },
+  "data-types.qmd": {
+    "data-types.html": "f161f2fb"
+  },
+  "duplicates.qmd": {
+    "duplicates.html": "eb1eed66"
+  },
+  "encoding-scaling.qmd": {
+    "encoding-scaling.html": "4e937883"
+  },
+  "ml-pipeline.qmd": {
+    "ml-pipeline.html": "c606812e"
+  },
+  "model-comparison.qmd": {
+    "model-comparison.html": "9daa1252"
+  },
+  "outliers.qmd": {
+    "outliers.html": "d20542ef"
+  }
+}

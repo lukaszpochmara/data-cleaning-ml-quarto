@@ -1,0 +1,99 @@
+---
+title: "Wprowadzenie do czyszczenia danych"
+subtitle: "Dlaczego jakość danych decyduje o jakości modelu Machine Learning?"
+---
+
+## Czym jest czyszczenie danych?
+
+Czyszczenie danych to proces wykrywania, analizowania i poprawiania problemów w danych przed ich użyciem w analizie lub modelu Machine Learning.
+
+Dane rzadko są idealne. W praktyce często zawierają:
+
+- braki danych,
+- duplikaty,
+- błędne typy kolumn,
+- literówki,
+- wartości odstające,
+- niespójne kategorie,
+- niepoprawne wartości,
+- dane zapisane w złym formacie.
+
+Celem czyszczenia danych nie jest „upiększenie tabelki”.  
+Celem jest przygotowanie danych tak, aby model mógł uczyć się rzeczywistych zależności, a nie przypadkowego szumu.
+
+## Dlaczego brudne dane psują modele ML?
+
+Model Machine Learning uczy się na podstawie danych wejściowych. Jeżeli dane są błędne, model może nauczyć się złych wzorców.
+
+Przykład:
+
+Jeżeli w kolumnie `Age` mamy dużo braków, a my usuniemy wszystkie takie wiersze bez zastanowienia, możemy przypadkowo usunąć ważną grupę pasażerów.
+
+Jeżeli w kolumnie `Fare` znajdują się skrajnie wysokie wartości, model może uznać, że cena biletu jest ważniejsza niż naprawdę jest.
+
+Jeżeli zmienna tekstowa, taka jak `Sex`, nie zostanie poprawnie zakodowana, model nie będzie umiał jej wykorzystać.
+
+## Przykład problemu
+
+Załóżmy, że mamy dane pasażerów Titanica:
+
+```{python}
+import pandas as pd
+import numpy as np
+
+example_data = pd.DataFrame({
+    "Name": ["Anna", "John", "Maria", "John"],
+    "Age": [25, np.nan, 38, np.nan],
+    "Sex": ["female", "male", "female", "male"],
+    "Fare": [72.5, 8.0, 1000.0, 8.0],
+    "Survived": [1, 0, 1, 0]
+})
+
+example_data
+```
+
+Widzimy tu kilka problemów:
+
+```{python}
+example_data.isna().sum()
+```
+
+Mamy braki danych w kolumnie `Age`.
+
+```{python}
+example_data.duplicated().sum()
+```
+
+Mamy też potencjalne duplikaty.
+
+```{python}
+example_data.describe()
+```
+
+W kolumnie `Fare` widoczna jest bardzo wysoka wartość `1000.0`, która może być wartością odstającą.
+
+## Co będziemy robić w tym projekcie?
+
+W kolejnych częściach projektu przejdziemy przez pełny proces przygotowania danych:
+
+1. Wczytamy zbiór Titanic.
+2. Sprawdzimy strukturę danych.
+3. Znajdziemy braki danych.
+4. Przeanalizujemy duplikaty.
+5. Sprawdzimy typy kolumn.
+6. Wykryjemy wartości odstające.
+7. Zakodujemy zmienne kategoryczne.
+8. Przeskalujemy dane liczbowe.
+9. Zbudujemy pipeline preprocessingowy.
+10. Porównamy model przed i po czyszczeniu danych.
+
+## Najważniejsza zasada
+
+::: {.callout-tip}
+Dobry model Machine Learning zaczyna się nie od algorytmu, ale od dobrze przygotowanych danych.
+:::
+
+## Krótki wniosek
+
+Czyszczenie danych to jeden z najważniejszych etapów pracy data scientisty.  
+Bez tego nawet najlepszy algorytm może dawać słabe, niestabilne albo mylące wyniki.

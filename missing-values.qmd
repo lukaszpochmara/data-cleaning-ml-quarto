@@ -1,0 +1,246 @@
+---
+title: "Braki danych"
+subtitle: "Jak wykrywać, analizować i uzupełniać brakujące wartości przed modelowaniem ML"
+---
+
+## Cel tej części
+
+Braki danych są jednym z najczęstszych problemów w projektach Machine Learning.
+
+W tej części sprawdzimy:
+
+- które kolumny zawierają braki,
+- jaki procent danych jest brakujący,
+- które braki można uzupełnić,
+- które kolumny są zbyt problematyczne,
+- jak przygotować dane do dalszego czyszczenia.
+
+Nie będziemy usuwać danych automatycznie.  
+Najpierw zrozumiemy, **co oznacza brak danych**.
+
+## Import bibliotek
+
+```{python}
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+```
+
+## Wczytanie danych
+
+```{python}
+df = sns.load_dataset("titanic")
+df.head()
+```
+
+## Sprawdzenie liczby braków danych
+
+```{python}
+missing_count = df.isna().sum().sort_values(ascending=False)
+missing_count
+```
+
+## Sprawdzenie procentu braków danych
+
+```{python}
+missing_percent = (df.isna().mean() * 100).sort_values(ascending=False)
+missing_percent
+```
+
+## Tabela podsumowująca braki danych
+
+```{python}
+missing_summary = pd.DataFrame({
+    "missing_count": missing_count,
+    "missing_percent": missing_percent
+})
+
+missing_summary = missing_summary[missing_summary["missing_count"] > 0]
+missing_summary
+```
+
+Ta tabela pokazuje tylko kolumny, w których występują braki danych.
+
+W zbiorze Titanic szczególnie ważne są kolumny:
+
+- `deck`,
+- `age`,
+- `embarked`,
+- `embark_town`.
+
+## Wizualizacja braków danych
+
+```{python}
+missing_summary["missing_percent"].plot(kind="bar", figsize=(8, 4))
+
+plt.title("Procent brakujących wartości w kolumnach")
+plt.ylabel("Procent braków")
+plt.xlabel("Kolumna")
+plt.xticks(rotation=45)
+plt.show()
+```
+
+## Interpretacja braków danych
+
+Nie każdy brak danych oznacza ten sam problem.
+
+W tym zbiorze możemy przyjąć następujące decyzje:
+
+| Kolumna | Problem | Decyzja |
+|---|---|---|
+| `deck` | Bardzo dużo braków | Usuniemy kolumnę |
+| `age` | Część wartości jest brakująca | Uzupełnimy medianą |
+| `embarked` | Bardzo mało braków | Uzupełnimy najczęstszą wartością |
+| `embark_town` | Informacja podobna do `embarked` | Usuniemy jako kolumnę nadmiarową |
+
+## Dlaczego nie zawsze usuwamy wiersze?
+
+Najprostsza metoda to usunąć wszystkie wiersze z brakami:
+
+```{python}
+df.dropna().shape
+```
+
+Porównajmy to z oryginalnym rozmiarem danych:
+
+```{python}
+df.shape
+```
+
+Usunięcie wszystkich wierszy z brakami może mocno zmniejszyć zbiór danych.
+
+To jest niebezpieczne, ponieważ:
+
+- tracimy obserwacje,
+- możemy usunąć ważne grupy pasażerów,
+- model będzie trenowany na mniejszej i potencjalnie mniej reprezentatywnej próbce.
+
+Dlatego zamiast automatycznie usuwać wiersze, podejmujemy decyzje osobno dla każdej kolumny.
+
+## Kopia danych do czyszczenia
+
+Nie modyfikujemy oryginalnego DataFrame bezpośrednio.  
+Tworzymy kopię roboczą:
+
+```{python}
+df_clean = df.copy()
+```
+
+To dobra praktyka, bo zawsze możemy wrócić do danych pierwotnych.
+
+## Usunięcie kolumn z dużą liczbą braków lub nadmiarowych informacji
+
+Kolumna `deck` ma bardzo dużo braków, dlatego usuwamy ją z dalszej analizy.
+
+Kolumna `embark_town` zawiera informację podobną do `embarked`, więc również możemy ją usunąć.
+
+```{python}
+df_clean = df_clean.drop(columns=["deck", "embark_town"])
+df_clean.head()
+```
+
+## Uzupełnienie braków w kolumnie `age`
+
+Wiek jest ważną cechą, więc nie chcemy usuwać tej kolumny.
+
+Sprawdźmy rozkład wieku:
+
+```{python}
+df_clean["age"].describe()
+```
+
+Sprawdźmy medianę wieku:
+
+```{python}
+age_median = df_clean["age"].median()
+age_median
+```
+
+Uzupełniamy braki medianą:
+
+```{python}
+df_clean["age"] = df_clean["age"].fillna(age_median)
+```
+
+Dlaczego medianą, a nie średnią?
+
+Mediana jest mniej wrażliwa na wartości skrajne.  
+Jeżeli w danych są bardzo młodzi albo bardzo starsi pasażerowie, mediana daje stabilniejszą wartość uzupełnienia.
+
+## Uzupełnienie braków w kolumnie `embarked`
+
+Kolumna `embarked` oznacza port wejścia na statek.
+
+Sprawdźmy najczęstszą wartość:
+
+```{python}
+df_clean["embarked"].value_counts()
+```
+
+Wyznaczmy modę, czyli najczęściej występującą wartość:
+
+```{python}
+embarked_mode = df_clean["embarked"].mode()[0]
+embarked_mode
+```
+
+Uzupełniamy braki najczęstszą wartością:
+
+```{python}
+df_clean["embarked"] = df_clean["embarked"].fillna(embarked_mode)
+```
+
+## Sprawdzenie efektu czyszczenia
+
+```{python}
+df_clean.isna().sum().sort_values(ascending=False)
+```
+
+Na tym etapie liczba braków danych powinna zostać znacząco zmniejszona.
+
+## Porównanie przed i po czyszczeniu
+
+```{python}
+comparison = pd.DataFrame({
+    "before_cleaning": df.isna().sum(),
+    "after_cleaning": df_clean.isna().sum()
+})
+
+comparison[comparison["before_cleaning"] > 0]
+```
+
+Ta tabela jest bardzo ważna w projekcie portfolio, ponieważ pokazuje nie tylko kod, ale też efekt podjętych decyzji.
+
+## Zapis oczyszczonego pliku
+
+Na koniec możemy zapisać częściowo oczyszczony zbiór danych do folderu `data/processed`.
+
+```{python}
+df_clean.to_csv("data/processed/titanic_missing_cleaned.csv", index=False)
+```
+
+Dzięki temu kolejne etapy projektu mogą korzystać z danych po pierwszym czyszczeniu.
+
+## Wnioski
+
+W tej części projektu:
+
+1. wykryliśmy kolumny z brakami danych,
+2. policzyliśmy liczbę i procent braków,
+3. oceniliśmy, które braki są istotne,
+4. usunęliśmy kolumny z dużą liczbą braków lub nadmiarową informacją,
+5. uzupełniliśmy wiek medianą,
+6. uzupełniliśmy port wejścia najczęstszą wartością,
+7. zapisaliśmy częściowo oczyszczony zbiór danych.
+
+## Co dalej?
+
+W kolejnej części przeanalizujemy **duplikaty**.
+
+Sprawdzimy:
+
+- czy w danych są powtarzające się wiersze,
+- czy duplikaty są rzeczywistym problemem,
+- kiedy warto je usuwać,
+- jak dokumentować decyzję o usunięciu lub pozostawieniu duplikatów.

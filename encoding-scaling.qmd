@@ -1,0 +1,286 @@
+---
+title: "Kodowanie i skalowanie danych"
+subtitle: "Jak przygotować zmienne kategoryczne i numeryczne do modelu Machine Learning"
+---
+
+## Cel tej części
+
+Modele Machine Learning najczęściej wymagają danych liczbowych.
+
+To oznacza, że przed trenowaniem modelu musimy:
+
+- wybrać zmienne wejściowe,
+- oddzielić cechy `X` od zmiennej docelowej `y`,
+- uzupełnić braki danych,
+- zakodować zmienne kategoryczne,
+- przeskalować zmienne numeryczne,
+- przygotować dane w formacie akceptowanym przez model.
+
+W tej części wykonamy te kroki ręcznie, aby dobrze zrozumieć, co dzieje się z danymi.
+
+## Import bibliotek
+
+```{python}
+import pandas as pd
+import numpy as np
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+```
+
+## Wczytanie danych
+
+```{python}
+df = sns.load_dataset("titanic")
+df.head()
+```
+
+## Wybór zmiennych do modelowania
+
+Na podstawie wcześniejszej analizy wybieramy kolumny, które mogą mieć sens predykcyjny.
+
+```{python}
+features = [
+    "pclass",
+    "sex",
+    "age",
+    "sibsp",
+    "parch",
+    "fare",
+    "embarked",
+    "alone"
+]
+
+target = "survived"
+
+df_model = df[features + [target]].copy()
+df_model.head()
+```
+
+## Sprawdzenie braków danych
+
+```{python}
+df_model.isna().sum()
+```
+
+Widzimy, że część kolumn wymaga uzupełnienia braków.
+
+Najważniejsze decyzje:
+
+| Kolumna | Problem | Decyzja |
+|---|---|---|
+| `age` | braki danych | uzupełniamy medianą |
+| `embarked` | braki danych | uzupełniamy najczęstszą wartością |
+| `sex` | tekst | kodowanie One-Hot |
+| `embarked` | tekst | kodowanie One-Hot |
+| `alone` | wartość logiczna | zamiana na 0/1 |
+
+## Uzupełnienie braków danych
+
+```{python}
+df_model["age"] = df_model["age"].fillna(df_model["age"].median())
+df_model["embarked"] = df_model["embarked"].fillna(df_model["embarked"].mode()[0])
+
+df_model.isna().sum()
+```
+
+## Zamiana wartości logicznej na 0/1
+
+Kolumna `alone` ma wartości logiczne `True` i `False`.
+
+Dla modelu wygodniej zamienić je na liczby:
+
+```{python}
+df_model["alone"] = df_model["alone"].astype(int)
+df_model[["alone"]].head()
+```
+
+## Oddzielenie cech i zmiennej docelowej
+
+```{python}
+X = df_model.drop(columns=[target])
+y = df_model[target]
+
+X.head()
+```
+
+```{python}
+y.head()
+```
+
+## Podział na dane treningowe i testowe
+
+Dane dzielimy na część treningową i testową.
+
+Model uczy się na danych treningowych, a później sprawdzamy go na danych testowych.
+
+```{python}
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+X_train.shape, X_test.shape
+```
+
+Parametr `stratify=y` pomaga zachować podobny udział klas `0` i `1` w zbiorze treningowym oraz testowym.
+
+## Podział kolumn na numeryczne i kategoryczne
+
+```{python}
+numeric_features = ["pclass", "age", "sibsp", "parch", "fare", "alone"]
+categorical_features = ["sex", "embarked"]
+
+numeric_features, categorical_features
+```
+
+## Skalowanie zmiennych numerycznych
+
+Skalowanie polega na przekształceniu wartości liczbowych tak, aby miały podobną skalę.
+
+To jest szczególnie ważne dla modeli wrażliwych na skalę, np.:
+
+- Logistic Regression,
+- KNN,
+- SVM,
+- sieci neuronowe.
+
+```{python}
+scaler = StandardScaler()
+
+X_train_num_scaled = scaler.fit_transform(X_train[numeric_features])
+X_test_num_scaled = scaler.transform(X_test[numeric_features])
+```
+
+Bardzo ważne:
+
+::: {.callout-warning}
+Scaler dopasowujemy tylko na danych treningowych przez `fit_transform()`.  
+Na danych testowych używamy wyłącznie `transform()`.
+:::
+
+Dzięki temu unikamy wycieku informacji z danych testowych do procesu trenowania.
+
+## Podgląd danych numerycznych po skalowaniu
+
+```{python}
+X_train_num_scaled_df = pd.DataFrame(
+    X_train_num_scaled,
+    columns=numeric_features,
+    index=X_train.index
+)
+
+X_train_num_scaled_df.head()
+```
+
+## Kodowanie zmiennych kategorycznych
+
+Zmienne tekstowe, takie jak `sex` i `embarked`, trzeba zamienić na liczby.
+
+Użyjemy One-Hot Encoding.
+
+```{python}
+encoder = OneHotEncoder(handle_unknown="ignore", sparse_output=False)
+
+X_train_cat_encoded = encoder.fit_transform(X_train[categorical_features])
+X_test_cat_encoded = encoder.transform(X_test[categorical_features])
+```
+
+`handle_unknown="ignore"` oznacza, że jeżeli w danych testowych pojawi się kategoria, której nie było w treningowych, encoder nie zatrzyma całego procesu błędem.
+
+## Nazwy nowych kolumn po kodowaniu
+
+```{python}
+encoded_columns = encoder.get_feature_names_out(categorical_features)
+encoded_columns
+```
+
+## Podgląd danych kategorycznych po kodowaniu
+
+```{python}
+X_train_cat_encoded_df = pd.DataFrame(
+    X_train_cat_encoded,
+    columns=encoded_columns,
+    index=X_train.index
+)
+
+X_train_cat_encoded_df.head()
+```
+
+## Połączenie danych numerycznych i kategorycznych
+
+```{python}
+X_train_prepared = pd.concat(
+    [X_train_num_scaled_df, X_train_cat_encoded_df],
+    axis=1
+)
+
+X_test_prepared = pd.concat(
+    [
+        pd.DataFrame(X_test_num_scaled, columns=numeric_features, index=X_test.index),
+        pd.DataFrame(X_test_cat_encoded, columns=encoded_columns, index=X_test.index)
+    ],
+    axis=1
+)
+
+X_train_prepared.head()
+```
+
+## Sprawdzenie finalnego kształtu danych
+
+```{python}
+X_train_prepared.shape, X_test_prepared.shape
+```
+
+## Finalna macierz cech
+
+Na tym etapie mamy dane, które mogą trafić do modelu Machine Learning:
+
+```{python}
+X_train_prepared.head()
+```
+
+Dane są już:
+
+- bez braków,
+- liczbowe,
+- zakodowane,
+- przeskalowane,
+- podzielone na treningowe i testowe.
+
+## Zapis przygotowanych danych
+
+```{python}
+X_train_prepared.to_csv("data/processed/X_train_prepared.csv", index=False)
+X_test_prepared.to_csv("data/processed/X_test_prepared.csv", index=False)
+y_train.to_csv("data/processed/y_train.csv", index=False)
+y_test.to_csv("data/processed/y_test.csv", index=False)
+```
+
+## Wnioski
+
+W tej części projektu:
+
+1. wybraliśmy cechy do modelu,
+2. oddzieliliśmy `X` i `y`,
+3. uzupełniliśmy braki danych,
+4. zamieniliśmy kolumnę logiczną na 0/1,
+5. podzieliliśmy dane na treningowe i testowe,
+6. przeskalowaliśmy zmienne numeryczne,
+7. zakodowaliśmy zmienne kategoryczne,
+8. połączyliśmy dane w finalną macierz cech.
+
+## Co dalej?
+
+W kolejnej części zrobimy to samo w bardziej profesjonalny sposób, czyli za pomocą pipeline'u preprocessingowego ze scikit-learn.
+
+Dzięki temu cały proces będzie:
+
+- bardziej uporządkowany,
+- łatwiejszy do powtórzenia,
+- bezpieczniejszy przed data leakage,
+- gotowy do użycia z różnymi modelami ML.
