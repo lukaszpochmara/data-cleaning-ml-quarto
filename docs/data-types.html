@@ -253,7 +253,7 @@ Dlatego przed trenowaniem modelu musimy sprawdzić:</p>
 </section>
 <section id="import-bibliotek" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="import-bibliotek"><span class="header-section-number">2</span> Import bibliotek</h2>
-<div id="08e1d3c1" class="cell" data-execution_count="1">
+<div id="63e60785" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -264,7 +264,7 @@ Dlatego przed trenowaniem modelu musimy sprawdzić:</p>
 </section>
 <section id="wczytanie-danych" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="wczytanie-danych"><span class="header-section-number">3</span> Wczytanie danych</h2>
-<div id="dad7d70a" class="cell" data-execution_count="2">
+<div id="49a6029a" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> sns.load_dataset(<span class="st">"titanic"</span>)</span>
@@ -395,7 +395,7 @@ Dlatego przed trenowaniem modelu musimy sprawdzić:</p>
 </section>
 <section id="sprawdzenie-typów-danych" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="sprawdzenie-typów-danych"><span class="header-section-number">4</span> Sprawdzenie typów danych</h2>
-<div id="ef7ce9c3" class="cell" data-execution_count="3">
+<div id="07ba36b3" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df.dtypes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -454,7 +454,7 @@ dtype: object</code></pre>
 </section>
 <section id="podział-kolumn-według-typu" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="podział-kolumn-według-typu"><span class="header-section-number">5</span> Podział kolumn według typu</h2>
-<div id="ad993e64" class="cell" data-execution_count="4">
+<div id="2d37477f" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>numeric_columns <span class="op">=</span> df.select_dtypes(include<span class="op">=</span>[<span class="st">"int64"</span>, <span class="st">"float64"</span>]).columns.tolist()</span>
@@ -478,7 +478,7 @@ dtype: object</code></pre>
 </section>
 <section id="kolumny-numeryczne" class="level2" data-number="6">
 <h2 data-number="6" class="anchored" data-anchor-id="kolumny-numeryczne"><span class="header-section-number">6</span> Kolumny numeryczne</h2>
-<div id="f8bf4b13" class="cell" data-execution_count="5">
+<div id="f0d73392" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>df[numeric_columns].head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -562,7 +562,7 @@ dtype: object</code></pre>
 </section>
 <section id="kolumny-kategoryczne" class="level2" data-number="7">
 <h2 data-number="7" class="anchored" data-anchor-id="kolumny-kategoryczne"><span class="header-section-number">7</span> Kolumny kategoryczne</h2>
-<div id="9c163bba" class="cell" data-execution_count="6">
+<div id="3ba1e261" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>df[categorical_columns].head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -668,7 +668,7 @@ Będziemy musieli je zakodować, np. przez One-Hot Encoding.</p>
 </section>
 <section id="liczba-unikalnych-wartości" class="level2" data-number="8">
 <h2 data-number="8" class="anchored" data-anchor-id="liczba-unikalnych-wartości"><span class="header-section-number">8</span> Liczba unikalnych wartości</h2>
-<div id="981d5604" class="cell" data-execution_count="7">
+<div id="b260278f" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>unique_values <span class="op">=</span> df.nunique().sort_values()</span>
@@ -699,7 +699,7 @@ Kolumna z bardzo dużą liczbą unikalnych wartości może być identyfikatorem,
 </section>
 <section id="unikalne-wartości-w-kolumnach-kategorycznych" class="level2" data-number="9">
 <h2 data-number="9" class="anchored" data-anchor-id="unikalne-wartości-w-kolumnach-kategorycznych"><span class="header-section-number">9</span> Unikalne wartości w kolumnach kategorycznych</h2>
-<div id="e84b656e" class="cell" data-execution_count="8">
+<div id="e0e8ff7e" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col <span class="kw">in</span> categorical_columns:</span>
@@ -750,7 +750,7 @@ Kolumna: alone
 </section>
 <section id="sprawdzenie-kolumn-logicznych" class="level2" data-number="10">
 <h2 data-number="10" class="anchored" data-anchor-id="sprawdzenie-kolumn-logicznych"><span class="header-section-number">10</span> Sprawdzenie kolumn logicznych</h2>
-<div id="101f7dd8" class="cell" data-execution_count="9">
+<div id="7c851c3d" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>bool_columns <span class="op">=</span> df.select_dtypes(include<span class="op">=</span>[<span class="st">"bool"</span>]).columns.tolist()</span>
@@ -762,7 +762,7 @@ Kolumna: alone
 </div>
 <p>Kolumny logiczne można łatwo zamienić na wartości 0/1.</p>
 <p>Przykład:</p>
-<div id="421eb318" class="cell" data-execution_count="10">
+<div id="210978ae" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>df[bool_columns].head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -814,7 +814,7 @@ Kolumna: alone
 </section>
 <section id="przykładowa-konwersja-wartości-logicznych" class="level2" data-number="11">
 <h2 data-number="11" class="anchored" data-anchor-id="przykładowa-konwersja-wartości-logicznych"><span class="header-section-number">11</span> Przykładowa konwersja wartości logicznych</h2>
-<div id="d0efe128" class="cell" data-execution_count="11">
+<div id="55eb0205" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>df_bool_converted <span class="op">=</span> df.copy()</span>
@@ -904,7 +904,7 @@ Kolumna: alone
 </tbody>
 </table>
 <p>Szczególnie ważna jest kolumna <code>alive</code>.</p>
-<div id="7e29a16b" class="cell" data-execution_count="12">
+<div id="7ba88439" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>pd.crosstab(df[<span class="st">"survived"</span>], df[<span class="st">"alive"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -973,7 +973,7 @@ Warning
 <section id="propozycja-kolumn-do-modelu" class="level2" data-number="14">
 <h2 data-number="14" class="anchored" data-anchor-id="propozycja-kolumn-do-modelu"><span class="header-section-number">14</span> Propozycja kolumn do modelu</h2>
 <p>Na tym etapie możemy zaproponować pierwszą wersję cech do modelowania:</p>
-<div id="6a3585f4" class="cell" data-execution_count="13">
+<div id="9d08784a" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> [</span>
@@ -1000,7 +1000,7 @@ To pierwsza świadoma decyzja, które kolumny mogą mieć sens dla modelu.</p>
 </section>
 <section id="przygotowanie-roboczego-zbioru-danych" class="level2" data-number="15">
 <h2 data-number="15" class="anchored" data-anchor-id="przygotowanie-roboczego-zbioru-danych"><span class="header-section-number">15</span> Przygotowanie roboczego zbioru danych</h2>
-<div id="fef7ad28" class="cell" data-execution_count="14">
+<div id="3b5f805d" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>df_model <span class="op">=</span> df[features <span class="op">+</span> [target]].copy()</span>
@@ -1095,7 +1095,7 @@ To pierwsza świadoma decyzja, które kolumny mogą mieć sens dla modelu.</p>
 </section>
 <section id="sprawdzenie-typów-w-zbiorze-modelowym" class="level2" data-number="16">
 <h2 data-number="16" class="anchored" data-anchor-id="sprawdzenie-typów-w-zbiorze-modelowym"><span class="header-section-number">16</span> Sprawdzenie typów w zbiorze modelowym</h2>
-<div id="3a97e5fc" class="cell" data-execution_count="15">
+<div id="2ac603c7" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>df_model.dtypes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

@@ -253,7 +253,7 @@ Celem jest przygotowanie danych tak, aby model mógł uczyć się rzeczywistych 
 <section id="przykład-problemu" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="przykład-problemu"><span class="header-section-number">3</span> Przykład problemu</h2>
 <p>Załóżmy, że mamy dane pasażerów Titanica:</p>
-<div id="4b2845fe" class="cell" data-execution_count="1">
+<div id="ce34bc19" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -324,7 +324,7 @@ Celem jest przygotowanie danych tak, aby model mógł uczyć się rzeczywistych 
 </div>
 </div>
 <p>Widzimy tu kilka problemów:</p>
-<div id="16badbdd" class="cell" data-execution_count="2">
+<div id="34e0f56f" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>example_data.isna().<span class="bu">sum</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -339,7 +339,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 <p>Mamy braki danych w kolumnie <code>Age</code>.</p>
-<div id="3bde8258" class="cell" data-execution_count="3">
+<div id="7bb2aedc" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>example_data.duplicated().<span class="bu">sum</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -349,7 +349,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 <p>Mamy też potencjalne duplikaty.</p>
-<div id="498e07ef" class="cell" data-execution_count="4">
+<div id="b7efd2b2" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>example_data.describe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
