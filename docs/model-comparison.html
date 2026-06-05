@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6b423f165eeea3787de40cb4f8e821c3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -264,7 +264,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="import-bibliotek" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="import-bibliotek"><span class="header-section-number">2</span> Import bibliotek</h2>
-<div id="9317b0f8" class="cell" data-execution_count="1">
+<div id="6695a95e" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -286,7 +286,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="wczytanie-danych" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="wczytanie-danych"><span class="header-section-number">3</span> Wczytanie danych</h2>
-<div id="654ce339" class="cell" data-execution_count="2">
+<div id="5fdbc38f" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> sns.load_dataset(<span class="st">"titanic"</span>)</span>
@@ -418,7 +418,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="zmienna-docelowa" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="zmienna-docelowa"><span class="header-section-number">4</span> Zmienna docelowa</h2>
 <p>W tym projekcie przewidujemy, czy pasażer przeżył katastrofę Titanica.</p>
-<div id="d255b9d6" class="cell" data-execution_count="3">
+<div id="40c2f7d8" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>target <span class="op">=</span> <span class="st">"survived"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -434,7 +434,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="5" class="anchored" data-anchor-id="podejście-1-prosty-model-bazowy"><span class="header-section-number">5</span> Podejście 1: prosty model bazowy</h2>
 <p>Najpierw budujemy bardzo prosty model.<br>
 Użyjemy tylko kolumn numerycznych, które wymagają najmniejszego przygotowania.</p>
-<div id="301d8f12" class="cell" data-execution_count="4">
+<div id="8fadaed8" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>baseline_features <span class="op">=</span> [<span class="st">"pclass"</span>, <span class="st">"sibsp"</span>, <span class="st">"parch"</span>, <span class="st">"fare"</span>]</span>
@@ -512,7 +512,7 @@ Chcemy mieć punkt odniesienia.</p>
 </section>
 <section id="podział-danych-dla-modelu-bazowego" class="level2" data-number="6">
 <h2 data-number="6" class="anchored" data-anchor-id="podział-danych-dla-modelu-bazowego"><span class="header-section-number">6</span> Podział danych dla modelu bazowego</h2>
-<div id="9eab9281" class="cell" data-execution_count="5">
+<div id="2d809c41" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>X_train_base, X_test_base, y_train_base, y_test_base <span class="op">=</span> train_test_split(</span>
@@ -533,7 +533,7 @@ Chcemy mieć punkt odniesienia.</p>
 <section id="pipeline-dla-modelu-bazowego" class="level2" data-number="7">
 <h2 data-number="7" class="anchored" data-anchor-id="pipeline-dla-modelu-bazowego"><span class="header-section-number">7</span> Pipeline dla modelu bazowego</h2>
 <p>Nawet dla prostego modelu użyjemy pipeline’u, żeby zachować porządek.</p>
-<div id="426df317" class="cell" data-execution_count="6">
+<div id="0d463c3e" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>baseline_pipeline <span class="op">=</span> Pipeline(steps<span class="op">=</span>[</span>
@@ -546,7 +546,7 @@ Chcemy mieć punkt odniesienia.</p>
 </section>
 <section id="trenowanie-modelu-bazowego" class="level2" data-number="8">
 <h2 data-number="8" class="anchored" data-anchor-id="trenowanie-modelu-bazowego"><span class="header-section-number">8</span> Trenowanie modelu bazowego</h2>
-<div id="4f2912cb" class="cell" data-execution_count="7">
+<div id="1fff4261" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>baseline_pipeline.fit(X_train_base, y_train_base)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1686,7 +1686,7 @@ forceTheme('sk-container-id-1');</script>
 </section>
 <section id="predykcja-modelu-bazowego" class="level2" data-number="9">
 <h2 data-number="9" class="anchored" data-anchor-id="predykcja-modelu-bazowego"><span class="header-section-number">9</span> Predykcja modelu bazowego</h2>
-<div id="058babfb" class="cell" data-execution_count="8">
+<div id="79c872ca" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>y_pred_base <span class="op">=</span> baseline_pipeline.predict(X_test_base)</span>
@@ -1699,7 +1699,7 @@ forceTheme('sk-container-id-1');</script>
 </section>
 <section id="ocena-modelu-bazowego" class="level2" data-number="10">
 <h2 data-number="10" class="anchored" data-anchor-id="ocena-modelu-bazowego"><span class="header-section-number">10</span> Ocena modelu bazowego</h2>
-<div id="991b6768" class="cell" data-execution_count="9">
+<div id="3ec1a92f" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>baseline_accuracy <span class="op">=</span> accuracy_score(y_test_base, y_pred_base)</span>
@@ -1716,7 +1716,7 @@ forceTheme('sk-container-id-1');</script>
 </section>
 <section id="raport-klasyfikacji-modelu-bazowego" class="level2" data-number="11">
 <h2 data-number="11" class="anchored" data-anchor-id="raport-klasyfikacji-modelu-bazowego"><span class="header-section-number">11</span> Raport klasyfikacji modelu bazowego</h2>
-<div id="eaed75d2" class="cell" data-execution_count="10">
+<div id="1b631be0" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(classification_report(y_test_base, y_pred_base))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1737,7 +1737,7 @@ weighted avg       0.63      0.65      0.63       179
 <section id="podejście-2-model-po-preprocessingu" class="level2" data-number="12">
 <h2 data-number="12" class="anchored" data-anchor-id="podejście-2-model-po-preprocessingu"><span class="header-section-number">12</span> Podejście 2: model po preprocessingu</h2>
 <p>Teraz użyjemy lepiej przygotowanych danych.</p>
-<div id="c6f59519" class="cell" data-execution_count="11">
+<div id="8d80e4ce" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> [</span>
@@ -1840,7 +1840,7 @@ weighted avg       0.63      0.65      0.63       179
 </section>
 <section id="podział-danych" class="level2" data-number="13">
 <h2 data-number="13" class="anchored" data-anchor-id="podział-danych"><span class="header-section-number">13</span> Podział danych</h2>
-<div id="68b47e63" class="cell" data-execution_count="12">
+<div id="3bca4d2e" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(</span>
@@ -1860,7 +1860,7 @@ weighted avg       0.63      0.65      0.63       179
 </section>
 <section id="podział-kolumn" class="level2" data-number="14">
 <h2 data-number="14" class="anchored" data-anchor-id="podział-kolumn"><span class="header-section-number">14</span> Podział kolumn</h2>
-<div id="9bbec2dc" class="cell" data-execution_count="13">
+<div id="08457c11" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>numeric_features <span class="op">=</span> [<span class="st">"pclass"</span>, <span class="st">"age"</span>, <span class="st">"sibsp"</span>, <span class="st">"parch"</span>, <span class="st">"fare"</span>]</span>
@@ -1870,7 +1870,7 @@ weighted avg       0.63      0.65      0.63       179
 </section>
 <section id="pipeline-dla-zmiennych-numerycznych" class="level2" data-number="15">
 <h2 data-number="15" class="anchored" data-anchor-id="pipeline-dla-zmiennych-numerycznych"><span class="header-section-number">15</span> Pipeline dla zmiennych numerycznych</h2>
-<div id="b89e0f12" class="cell" data-execution_count="14">
+<div id="91d43eb4" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>numeric_transformer <span class="op">=</span> Pipeline(steps<span class="op">=</span>[</span>
@@ -1882,7 +1882,7 @@ weighted avg       0.63      0.65      0.63       179
 </section>
 <section id="pipeline-dla-zmiennych-kategorycznych" class="level2" data-number="16">
 <h2 data-number="16" class="anchored" data-anchor-id="pipeline-dla-zmiennych-kategorycznych"><span class="header-section-number">16</span> Pipeline dla zmiennych kategorycznych</h2>
-<div id="c6b2d5fa" class="cell" data-execution_count="15">
+<div id="e82b8a8e" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>categorical_transformer <span class="op">=</span> Pipeline(steps<span class="op">=</span>[</span>
@@ -1894,7 +1894,7 @@ weighted avg       0.63      0.65      0.63       179
 </section>
 <section id="połączenie-preprocessingu" class="level2" data-number="17">
 <h2 data-number="17" class="anchored" data-anchor-id="połączenie-preprocessingu"><span class="header-section-number">17</span> Połączenie preprocessing’u</h2>
-<div id="5fef0bec" class="cell" data-execution_count="16">
+<div id="af3e1231" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>preprocessor <span class="op">=</span> ColumnTransformer(</span>
@@ -1908,7 +1908,7 @@ weighted avg       0.63      0.65      0.63       179
 </section>
 <section id="pipeline-końcowy" class="level2" data-number="18">
 <h2 data-number="18" class="anchored" data-anchor-id="pipeline-końcowy"><span class="header-section-number">18</span> Pipeline końcowy</h2>
-<div id="86e7052b" class="cell" data-execution_count="17">
+<div id="f68b3c64" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>clean_pipeline <span class="op">=</span> Pipeline(steps<span class="op">=</span>[</span>
@@ -1920,7 +1920,7 @@ weighted avg       0.63      0.65      0.63       179
 </section>
 <section id="trenowanie-modelu-po-preprocessingu" class="level2" data-number="19">
 <h2 data-number="19" class="anchored" data-anchor-id="trenowanie-modelu-po-preprocessingu"><span class="header-section-number">19</span> Trenowanie modelu po preprocessingu</h2>
-<div id="1278e8d2" class="cell" data-execution_count="18">
+<div id="be3eb56a" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>clean_pipeline.fit(X_train, y_train)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3492,7 +3492,7 @@ forceTheme('sk-container-id-2');</script>
 </section>
 <section id="predykcja" class="level2" data-number="20">
 <h2 data-number="20" class="anchored" data-anchor-id="predykcja"><span class="header-section-number">20</span> Predykcja</h2>
-<div id="7076aae8" class="cell" data-execution_count="19">
+<div id="2ea32267" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>y_pred_clean <span class="op">=</span> clean_pipeline.predict(X_test)</span>
@@ -3505,7 +3505,7 @@ forceTheme('sk-container-id-2');</script>
 </section>
 <section id="ocena-modelu-po-preprocessingu" class="level2" data-number="21">
 <h2 data-number="21" class="anchored" data-anchor-id="ocena-modelu-po-preprocessingu"><span class="header-section-number">21</span> Ocena modelu po preprocessingu</h2>
-<div id="9b1f90fe" class="cell" data-execution_count="20">
+<div id="cbf8893d" class="cell" data-execution_count="20">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>clean_accuracy <span class="op">=</span> accuracy_score(y_test, y_pred_clean)</span>
@@ -3525,7 +3525,7 @@ forceTheme('sk-container-id-2');</script>
 </section>
 <section id="raport-klasyfikacji-modelu-po-preprocessingu" class="level2" data-number="22">
 <h2 data-number="22" class="anchored" data-anchor-id="raport-klasyfikacji-modelu-po-preprocessingu"><span class="header-section-number">22</span> Raport klasyfikacji modelu po preprocessingu</h2>
-<div id="9afff388" class="cell" data-execution_count="21">
+<div id="2fc78534" class="cell" data-execution_count="21">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(classification_report(y_test, y_pred_clean))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3545,7 +3545,7 @@ weighted avg       0.80      0.80      0.80       179
 </section>
 <section id="porównanie-wyników" class="level2" data-number="23">
 <h2 data-number="23" class="anchored" data-anchor-id="porównanie-wyników"><span class="header-section-number">23</span> Porównanie wyników</h2>
-<div id="5fd6d3a2" class="cell" data-execution_count="22">
+<div id="70f95047" class="cell" data-execution_count="22">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> pd.DataFrame({</span>
@@ -3599,7 +3599,7 @@ weighted avg       0.80      0.80      0.80       179
 </section>
 <section id="wizualizacja-porównania" class="level2" data-number="24">
 <h2 data-number="24" class="anchored" data-anchor-id="wizualizacja-porównania"><span class="header-section-number">24</span> Wizualizacja porównania</h2>
-<div id="c1f8b409" class="cell" data-execution_count="23">
+<div id="2bdc6f4b" class="cell" data-execution_count="23">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>results_melted <span class="op">=</span> results.melt(</span>
@@ -3630,7 +3630,7 @@ weighted avg       0.80      0.80      0.80       179
 </section>
 <section id="macierz-pomyłek-dla-modelu-bazowego" class="level2" data-number="25">
 <h2 data-number="25" class="anchored" data-anchor-id="macierz-pomyłek-dla-modelu-bazowego"><span class="header-section-number">25</span> Macierz pomyłek dla modelu bazowego</h2>
-<div id="fa7c88ab" class="cell" data-execution_count="24">
+<div id="713efa47" class="cell" data-execution_count="24">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>cm_base <span class="op">=</span> confusion_matrix(y_test_base, y_pred_base)</span>
@@ -3654,7 +3654,7 @@ weighted avg       0.80      0.80      0.80       179
 </section>
 <section id="macierz-pomyłek-dla-modelu-po-czyszczeniu" class="level2" data-number="26">
 <h2 data-number="26" class="anchored" data-anchor-id="macierz-pomyłek-dla-modelu-po-czyszczeniu"><span class="header-section-number">26</span> Macierz pomyłek dla modelu po czyszczeniu</h2>
-<div id="8732601d" class="cell" data-execution_count="25">
+<div id="d08dab4b" class="cell" data-execution_count="25">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>cm_clean <span class="op">=</span> confusion_matrix(y_test, y_pred_clean)</span>

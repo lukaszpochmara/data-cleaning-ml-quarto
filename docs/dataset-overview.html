@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6b423f165eeea3787de40cb4f8e821c3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -251,7 +251,7 @@ Najpierw chcemy zrozumieć:</p>
 </section>
 <section id="import-bibliotek" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="import-bibliotek"><span class="header-section-number">2</span> Import bibliotek</h2>
-<div id="1c790132" class="cell" data-execution_count="1">
+<div id="a4df2d1d" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -263,7 +263,7 @@ Najpierw chcemy zrozumieć:</p>
 </section>
 <section id="wczytanie-danych" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="wczytanie-danych"><span class="header-section-number">3</span> Wczytanie danych</h2>
-<div id="00fc9b5b" class="cell" data-execution_count="2">
+<div id="73e1107d" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> sns.load_dataset(<span class="st">"titanic"</span>)</span>
@@ -394,7 +394,7 @@ Najpierw chcemy zrozumieć:</p>
 </section>
 <section id="rozmiar-zbioru-danych" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="rozmiar-zbioru-danych"><span class="header-section-number">4</span> Rozmiar zbioru danych</h2>
-<div id="8d840c0d" class="cell" data-execution_count="3">
+<div id="1ff64d6c" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df.shape</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -407,7 +407,7 @@ Najpierw chcemy zrozumieć:</p>
 </section>
 <section id="lista-kolumn" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="lista-kolumn"><span class="header-section-number">5</span> Lista kolumn</h2>
-<div id="b0e0f062" class="cell" data-execution_count="4">
+<div id="b4b06574" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>df.columns</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -424,7 +424,7 @@ To oznacza, że przed trenowaniem modelu będziemy musieli wykonać kilka krokó
 </section>
 <section id="podstawowe-informacje-o-danych" class="level2" data-number="6">
 <h2 data-number="6" class="anchored" data-anchor-id="podstawowe-informacje-o-danych"><span class="header-section-number">6</span> Podstawowe informacje o danych</h2>
-<div id="1b0196e0" class="cell" data-execution_count="5">
+<div id="5e6a3b8b" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>df.info()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -464,7 +464,7 @@ memory usage: 80.7+ KB</code></pre>
 </section>
 <section id="podstawowe-statystyki-opisowe" class="level2" data-number="7">
 <h2 data-number="7" class="anchored" data-anchor-id="podstawowe-statystyki-opisowe"><span class="header-section-number">7</span> Podstawowe statystyki opisowe</h2>
-<div id="ee7977f7" class="cell" data-execution_count="6">
+<div id="40f51606" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>df.describe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -575,7 +575,7 @@ memory usage: 80.7+ KB</code></pre>
 </section>
 <section id="statystyki-dla-zmiennych-tekstowych" class="level2" data-number="8">
 <h2 data-number="8" class="anchored" data-anchor-id="statystyki-dla-zmiennych-tekstowych"><span class="header-section-number">8</span> Statystyki dla zmiennych tekstowych</h2>
-<div id="f54c3609" class="cell" data-execution_count="7">
+<div id="6161f5f2" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>df.describe(include<span class="op">=</span><span class="st">"object"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -638,7 +638,7 @@ memory usage: 80.7+ KB</code></pre>
 </section>
 <section id="sprawdzenie-braków-danych" class="level2" data-number="9">
 <h2 data-number="9" class="anchored" data-anchor-id="sprawdzenie-braków-danych"><span class="header-section-number">9</span> Sprawdzenie braków danych</h2>
-<div id="1aebf6b9" class="cell" data-execution_count="8">
+<div id="d249fa0d" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>missing_values <span class="op">=</span> df.isna().<span class="bu">sum</span>().sort_values(ascending<span class="op">=</span><span class="va">False</span>)</span>
@@ -666,7 +666,7 @@ dtype: int64</code></pre>
 </section>
 <section id="procent-braków-danych" class="level2" data-number="10">
 <h2 data-number="10" class="anchored" data-anchor-id="procent-braków-danych"><span class="header-section-number">10</span> Procent braków danych</h2>
-<div id="96c64acc" class="cell" data-execution_count="9">
+<div id="4096fd7c" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>missing_percent <span class="op">=</span> (df.isna().mean() <span class="op">*</span> <span class="dv">100</span>).sort_values(ascending<span class="op">=</span><span class="va">False</span>)</span>
@@ -702,7 +702,7 @@ Nie każda kolumna z brakami powinna być traktowana tak samo.</p>
 </section>
 <section id="wizualizacja-braków-danych" class="level2" data-number="11">
 <h2 data-number="11" class="anchored" data-anchor-id="wizualizacja-braków-danych"><span class="header-section-number">11</span> Wizualizacja braków danych</h2>
-<div id="43bd7514" class="cell" data-execution_count="10">
+<div id="18c8fc0c" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>missing_percent[missing_percent <span class="op">&gt;</span> <span class="dv">0</span>].plot(kind<span class="op">=</span><span class="st">"bar"</span>, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
@@ -723,7 +723,7 @@ Nie każda kolumna z brakami powinna być traktowana tak samo.</p>
 </section>
 <section id="sprawdzenie-duplikatów" class="level2" data-number="12">
 <h2 data-number="12" class="anchored" data-anchor-id="sprawdzenie-duplikatów"><span class="header-section-number">12</span> Sprawdzenie duplikatów</h2>
-<div id="825572dc" class="cell" data-execution_count="11">
+<div id="eeb4db69" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>df.duplicated().<span class="bu">sum</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -737,7 +737,7 @@ Jeżeli ten sam pasażer pojawiłby się kilka razy, model mógłby nadmiernie �
 </section>
 <section id="sprawdzenie-typów-danych" class="level2" data-number="13">
 <h2 data-number="13" class="anchored" data-anchor-id="sprawdzenie-typów-danych"><span class="header-section-number">13</span> Sprawdzenie typów danych</h2>
-<div id="aff0b0e7" class="cell" data-execution_count="12">
+<div id="842af4ab" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>df.dtypes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -766,7 +766,7 @@ Kolumny kategoryczne, takie jak <code>sex</code>, <code>embarked</code>, <code>c
 </section>
 <section id="liczba-unikalnych-wartości-w-kolumnach" class="level2" data-number="14">
 <h2 data-number="14" class="anchored" data-anchor-id="liczba-unikalnych-wartości-w-kolumnach"><span class="header-section-number">14</span> Liczba unikalnych wartości w kolumnach</h2>
-<div id="2b36a3a0" class="cell" data-execution_count="13">
+<div id="5bfd6699" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>df.nunique().sort_values()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

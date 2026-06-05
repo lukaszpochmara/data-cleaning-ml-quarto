@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6b423f165eeea3787de40cb4f8e821c3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -256,7 +256,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="import-bibliotek" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="import-bibliotek"><span class="header-section-number">2</span> Import bibliotek</h2>
-<div id="f39ad163" class="cell" data-execution_count="1">
+<div id="d230e925" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -270,7 +270,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="wczytanie-danych" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="wczytanie-danych"><span class="header-section-number">3</span> Wczytanie danych</h2>
-<div id="607be992" class="cell" data-execution_count="2">
+<div id="64a61d31" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> sns.load_dataset(<span class="st">"titanic"</span>)</span>
@@ -402,7 +402,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="wybór-zmiennych-do-modelowania" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="wybór-zmiennych-do-modelowania"><span class="header-section-number">4</span> Wybór zmiennych do modelowania</h2>
 <p>Na podstawie wcześniejszej analizy wybieramy kolumny, które mogą mieć sens predykcyjny.</p>
-<div id="ec4add1c" class="cell" data-execution_count="3">
+<div id="0f73eb58" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> [</span>
@@ -510,7 +510,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="sprawdzenie-braków-danych" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="sprawdzenie-braków-danych"><span class="header-section-number">5</span> Sprawdzenie braków danych</h2>
-<div id="a357e095" class="cell" data-execution_count="4">
+<div id="a81f27e8" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>df_model.isna().<span class="bu">sum</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -569,7 +569,7 @@ dtype: int64</code></pre>
 </section>
 <section id="uzupełnienie-braków-danych" class="level2" data-number="6">
 <h2 data-number="6" class="anchored" data-anchor-id="uzupełnienie-braków-danych"><span class="header-section-number">6</span> Uzupełnienie braków danych</h2>
-<div id="c1470d6c" class="cell" data-execution_count="5">
+<div id="c89fb167" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>df_model[<span class="st">"age"</span>] <span class="op">=</span> df_model[<span class="st">"age"</span>].fillna(df_model[<span class="st">"age"</span>].median())</span>
@@ -595,7 +595,7 @@ dtype: int64</code></pre>
 <h2 data-number="7" class="anchored" data-anchor-id="zamiana-wartości-logicznej-na-01"><span class="header-section-number">7</span> Zamiana wartości logicznej na 0/1</h2>
 <p>Kolumna <code>alone</code> ma wartości logiczne <code>True</code> i <code>False</code>.</p>
 <p>Dla modelu wygodniej zamienić je na liczby:</p>
-<div id="044831a4" class="cell" data-execution_count="6">
+<div id="b31c6f61" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>df_model[<span class="st">"alone"</span>] <span class="op">=</span> df_model[<span class="st">"alone"</span>].astype(<span class="bu">int</span>)</span>
@@ -642,7 +642,7 @@ dtype: int64</code></pre>
 </section>
 <section id="oddzielenie-cech-i-zmiennej-docelowej" class="level2" data-number="8">
 <h2 data-number="8" class="anchored" data-anchor-id="oddzielenie-cech-i-zmiennej-docelowej"><span class="header-section-number">8</span> Oddzielenie cech i zmiennej docelowej</h2>
-<div id="15b0dd7f" class="cell" data-execution_count="7">
+<div id="40e06aee" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df_model.drop(columns<span class="op">=</span>[target])</span>
@@ -730,7 +730,7 @@ dtype: int64</code></pre>
 </div>
 </div>
 </div>
-<div id="3159bb4d" class="cell" data-execution_count="8">
+<div id="1742589c" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>y.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -749,7 +749,7 @@ Name: survived, dtype: int64</code></pre>
 <h2 data-number="9" class="anchored" data-anchor-id="podział-na-dane-treningowe-i-testowe"><span class="header-section-number">9</span> Podział na dane treningowe i testowe</h2>
 <p>Dane dzielimy na część treningową i testową.</p>
 <p>Model uczy się na danych treningowych, a później sprawdzamy go na danych testowych.</p>
-<div id="fa81e43c" class="cell" data-execution_count="9">
+<div id="c5f80d43" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(</span>
@@ -770,7 +770,7 @@ Name: survived, dtype: int64</code></pre>
 </section>
 <section id="podział-kolumn-na-numeryczne-i-kategoryczne" class="level2" data-number="10">
 <h2 data-number="10" class="anchored" data-anchor-id="podział-kolumn-na-numeryczne-i-kategoryczne"><span class="header-section-number">10</span> Podział kolumn na numeryczne i kategoryczne</h2>
-<div id="e481dc84" class="cell" data-execution_count="10">
+<div id="4b5dec17" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>numeric_features <span class="op">=</span> [<span class="st">"pclass"</span>, <span class="st">"age"</span>, <span class="st">"sibsp"</span>, <span class="st">"parch"</span>, <span class="st">"fare"</span>, <span class="st">"alone"</span>]</span>
@@ -793,7 +793,7 @@ Name: survived, dtype: int64</code></pre>
 <li>SVM,</li>
 <li>sieci neuronowe.</li>
 </ul>
-<div id="d463a2f2" class="cell" data-execution_count="11">
+<div id="566bfd10" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>scaler <span class="op">=</span> StandardScaler()</span>
@@ -821,7 +821,7 @@ Na danych testowych używamy wyłącznie <code>transform()</code>.</p>
 </section>
 <section id="podgląd-danych-numerycznych-po-skalowaniu" class="level2" data-number="12">
 <h2 data-number="12" class="anchored" data-anchor-id="podgląd-danych-numerycznych-po-skalowaniu"><span class="header-section-number">12</span> Podgląd danych numerycznych po skalowaniu</h2>
-<div id="65ba62c5" class="cell" data-execution_count="12">
+<div id="3d8e1d5a" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>X_train_num_scaled_df <span class="op">=</span> pd.DataFrame(</span>
@@ -905,7 +905,7 @@ Na danych testowych używamy wyłącznie <code>transform()</code>.</p>
 <h2 data-number="13" class="anchored" data-anchor-id="kodowanie-zmiennych-kategorycznych"><span class="header-section-number">13</span> Kodowanie zmiennych kategorycznych</h2>
 <p>Zmienne tekstowe, takie jak <code>sex</code> i <code>embarked</code>, trzeba zamienić na liczby.</p>
 <p>Użyjemy One-Hot Encoding.</p>
-<div id="d9adcecf" class="cell" data-execution_count="13">
+<div id="562002e0" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>encoder <span class="op">=</span> OneHotEncoder(handle_unknown<span class="op">=</span><span class="st">"ignore"</span>, sparse_output<span class="op">=</span><span class="va">False</span>)</span>
@@ -918,7 +918,7 @@ Na danych testowych używamy wyłącznie <code>transform()</code>.</p>
 </section>
 <section id="nazwy-nowych-kolumn-po-kodowaniu" class="level2" data-number="14">
 <h2 data-number="14" class="anchored" data-anchor-id="nazwy-nowych-kolumn-po-kodowaniu"><span class="header-section-number">14</span> Nazwy nowych kolumn po kodowaniu</h2>
-<div id="e4b53d8a" class="cell" data-execution_count="14">
+<div id="b14ee832" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>encoded_columns <span class="op">=</span> encoder.get_feature_names_out(categorical_features)</span>
@@ -932,7 +932,7 @@ Na danych testowych używamy wyłącznie <code>transform()</code>.</p>
 </section>
 <section id="podgląd-danych-kategorycznych-po-kodowaniu" class="level2" data-number="15">
 <h2 data-number="15" class="anchored" data-anchor-id="podgląd-danych-kategorycznych-po-kodowaniu"><span class="header-section-number">15</span> Podgląd danych kategorycznych po kodowaniu</h2>
-<div id="16b3e72d" class="cell" data-execution_count="15">
+<div id="8db2c1b8" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>X_train_cat_encoded_df <span class="op">=</span> pd.DataFrame(</span>
@@ -1008,7 +1008,7 @@ Na danych testowych używamy wyłącznie <code>transform()</code>.</p>
 </section>
 <section id="połączenie-danych-numerycznych-i-kategorycznych" class="level2" data-number="16">
 <h2 data-number="16" class="anchored" data-anchor-id="połączenie-danych-numerycznych-i-kategorycznych"><span class="header-section-number">16</span> Połączenie danych numerycznych i kategorycznych</h2>
-<div id="e6ab1467" class="cell" data-execution_count="16">
+<div id="4afae7d8" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>X_train_prepared <span class="op">=</span> pd.concat(</span>
@@ -1127,7 +1127,7 @@ Na danych testowych używamy wyłącznie <code>transform()</code>.</p>
 </section>
 <section id="sprawdzenie-finalnego-kształtu-danych" class="level2" data-number="17">
 <h2 data-number="17" class="anchored" data-anchor-id="sprawdzenie-finalnego-kształtu-danych"><span class="header-section-number">17</span> Sprawdzenie finalnego kształtu danych</h2>
-<div id="c59017cc" class="cell" data-execution_count="17">
+<div id="dbbedad2" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>X_train_prepared.shape, X_test_prepared.shape</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1140,7 +1140,7 @@ Na danych testowych używamy wyłącznie <code>transform()</code>.</p>
 <section id="finalna-macierz-cech" class="level2" data-number="18">
 <h2 data-number="18" class="anchored" data-anchor-id="finalna-macierz-cech"><span class="header-section-number">18</span> Finalna macierz cech</h2>
 <p>Na tym etapie mamy dane, które mogą trafić do modelu Machine Learning:</p>
-<div id="350361db" class="cell" data-execution_count="18">
+<div id="0eebbaa9" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>X_train_prepared.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1254,7 +1254,7 @@ Na danych testowych używamy wyłącznie <code>transform()</code>.</p>
 </section>
 <section id="zapis-przygotowanych-danych" class="level2" data-number="19">
 <h2 data-number="19" class="anchored" data-anchor-id="zapis-przygotowanych-danych"><span class="header-section-number">19</span> Zapis przygotowanych danych</h2>
-<div id="29abd333" class="cell" data-execution_count="19">
+<div id="f6bf8d54" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>X_train_prepared.to_csv(<span class="st">"data/processed/X_train_prepared.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>

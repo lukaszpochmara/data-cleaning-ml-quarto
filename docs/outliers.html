@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6b423f165eeea3787de40cb4f8e821c3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -262,7 +262,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="import-bibliotek" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="import-bibliotek"><span class="header-section-number">2</span> Import bibliotek</h2>
-<div id="3eb02f88" class="cell" data-execution_count="1">
+<div id="b843bb65" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -274,7 +274,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="wczytanie-danych" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="wczytanie-danych"><span class="header-section-number">3</span> Wczytanie danych</h2>
-<div id="280b38ac" class="cell" data-execution_count="2">
+<div id="fcc2d356" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> sns.load_dataset(<span class="st">"titanic"</span>)</span>
@@ -405,7 +405,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="wybór-kolumn-numerycznych" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="wybór-kolumn-numerycznych"><span class="header-section-number">4</span> Wybór kolumn numerycznych</h2>
-<div id="6efcd5da" class="cell" data-execution_count="3">
+<div id="14459417" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>numeric_columns <span class="op">=</span> [<span class="st">"age"</span>, <span class="st">"fare"</span>, <span class="st">"sibsp"</span>, <span class="st">"parch"</span>]</span>
@@ -500,7 +500,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="wykres-pudełkowy-dla-wieku" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="wykres-pudełkowy-dla-wieku"><span class="header-section-number">5</span> Wykres pudełkowy dla wieku</h2>
-<div id="6d1f69c8" class="cell" data-execution_count="4">
+<div id="5b31cdab" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
@@ -522,7 +522,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="wykres-pudełkowy-dla-ceny-biletu" class="level2" data-number="6">
 <h2 data-number="6" class="anchored" data-anchor-id="wykres-pudełkowy-dla-ceny-biletu"><span class="header-section-number">6</span> Wykres pudełkowy dla ceny biletu</h2>
-<div id="80bf4167" class="cell" data-execution_count="5">
+<div id="17da872c" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
@@ -545,7 +545,7 @@ Większość pasażerów zapłaciła relatywnie niską cenę, ale część bilet
 </section>
 <section id="histogram-ceny-biletu" class="level2" data-number="7">
 <h2 data-number="7" class="anchored" data-anchor-id="histogram-ceny-biletu"><span class="header-section-number">7</span> Histogram ceny biletu</h2>
-<div id="7c38c544" class="cell" data-execution_count="6">
+<div id="d1d3b06b" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
@@ -577,7 +577,7 @@ górny próg = Q3 + 1.5 * IQR</code></pre>
 </section>
 <section id="funkcja-do-wykrywania-wartości-odstających" class="level2" data-number="9">
 <h2 data-number="9" class="anchored" data-anchor-id="funkcja-do-wykrywania-wartości-odstających"><span class="header-section-number">9</span> Funkcja do wykrywania wartości odstających</h2>
-<div id="06ed6d65" class="cell" data-execution_count="7">
+<div id="e022bcae" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> detect_outliers_iqr(data, column):</span>
@@ -596,7 +596,7 @@ górny próg = Q3 + 1.5 * IQR</code></pre>
 </section>
 <section id="wartości-odstające-w-kolumnie-fare" class="level2" data-number="10">
 <h2 data-number="10" class="anchored" data-anchor-id="wartości-odstające-w-kolumnie-fare"><span class="header-section-number">10</span> Wartości odstające w kolumnie <code>fare</code></h2>
-<div id="bfc0747c" class="cell" data-execution_count="8">
+<div id="bb9cf348" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>lower_fare, upper_fare, fare_outliers <span class="op">=</span> detect_outliers_iqr(df, <span class="st">"fare"</span>)</span>
@@ -610,7 +610,7 @@ górny próg = Q3 + 1.5 * IQR</code></pre>
 </section>
 <section id="podgląd-obserwacji-odstających-dla-fare" class="level2" data-number="11">
 <h2 data-number="11" class="anchored" data-anchor-id="podgląd-obserwacji-odstających-dla-fare"><span class="header-section-number">11</span> Podgląd obserwacji odstających dla <code>fare</code></h2>
-<div id="94ed2891" class="cell" data-execution_count="9">
+<div id="1de3802c" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fare_outliers[[<span class="st">"survived"</span>, <span class="st">"pclass"</span>, <span class="st">"sex"</span>, <span class="st">"age"</span>, <span class="st">"fare"</span>, <span class="st">"class"</span>, <span class="st">"embarked"</span>]].head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -744,7 +744,7 @@ Dlatego nie należy ich usuwać automatycznie.</p>
 </section>
 <section id="wartości-odstające-w-kolumnie-age" class="level2" data-number="12">
 <h2 data-number="12" class="anchored" data-anchor-id="wartości-odstające-w-kolumnie-age"><span class="header-section-number">12</span> Wartości odstające w kolumnie <code>age</code></h2>
-<div id="8fb544aa" class="cell" data-execution_count="10">
+<div id="426c8401" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>df_age_notna <span class="op">=</span> df.dropna(subset<span class="op">=</span>[<span class="st">"age"</span>])</span>
@@ -760,7 +760,7 @@ Dlatego nie należy ich usuwać automatycznie.</p>
 </section>
 <section id="podgląd-obserwacji-odstających-dla-age" class="level2" data-number="13">
 <h2 data-number="13" class="anchored" data-anchor-id="podgląd-obserwacji-odstających-dla-age"><span class="header-section-number">13</span> Podgląd obserwacji odstających dla <code>age</code></h2>
-<div id="426f5b95" class="cell" data-execution_count="11">
+<div id="a00c707b" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>age_outliers[[<span class="st">"survived"</span>, <span class="st">"pclass"</span>, <span class="st">"sex"</span>, <span class="st">"age"</span>, <span class="st">"fare"</span>, <span class="st">"class"</span>]].head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -883,7 +883,7 @@ To są ważne informacje, a niekoniecznie błędy.</p>
 </section>
 <section id="analiza-kilku-kolumn-jednocześnie" class="level2" data-number="14">
 <h2 data-number="14" class="anchored" data-anchor-id="analiza-kilku-kolumn-jednocześnie"><span class="header-section-number">14</span> Analiza kilku kolumn jednocześnie</h2>
-<div id="59863e0a" class="cell" data-execution_count="12">
+<div id="e3548e1f" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>outlier_summary <span class="op">=</span> []</span>
@@ -961,7 +961,7 @@ To są ważne informacje, a niekoniecznie błędy.</p>
 </section>
 <section id="wizualizacja-liczby-wartości-odstających" class="level2" data-number="15">
 <h2 data-number="15" class="anchored" data-anchor-id="wizualizacja-liczby-wartości-odstających"><span class="header-section-number">15</span> Wizualizacja liczby wartości odstających</h2>
-<div id="b54d35cd" class="cell" data-execution_count="13">
+<div id="d30f5ba8" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
@@ -1007,7 +1007,7 @@ Note
 <section id="alternatywa-transformacja-zmiennej-fare" class="level2" data-number="17">
 <h2 data-number="17" class="anchored" data-anchor-id="alternatywa-transformacja-zmiennej-fare"><span class="header-section-number">17</span> Alternatywa: transformacja zmiennej <code>fare</code></h2>
 <p>Zamiast usuwać wysokie wartości <code>fare</code>, możemy zastosować transformację logarytmiczną.</p>
-<div id="ea4f3b52" class="cell" data-execution_count="14">
+<div id="9788e36a" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>df_transformed <span class="op">=</span> df.copy()</span>
@@ -1065,7 +1065,7 @@ Note
 </section>
 <section id="porównanie-rozkładu-przed-i-po-transformacji" class="level2" data-number="18">
 <h2 data-number="18" class="anchored" data-anchor-id="porównanie-rozkładu-przed-i-po-transformacji"><span class="header-section-number">18</span> Porównanie rozkładu przed i po transformacji</h2>
-<div id="02b0dfd6" class="cell" data-execution_count="15">
+<div id="dacbb1a6" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
@@ -1083,7 +1083,7 @@ Note
 </div>
 </div>
 </div>
-<div id="2e90407a" class="cell" data-execution_count="16">
+<div id="9f2f4eaf" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>

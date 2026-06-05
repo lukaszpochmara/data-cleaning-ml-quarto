@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6b423f165eeea3787de40cb4f8e821c3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -253,7 +253,7 @@ Najpierw zrozumiemy, <strong>co oznacza brak danych</strong>.</p>
 </section>
 <section id="import-bibliotek" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="import-bibliotek"><span class="header-section-number">2</span> Import bibliotek</h2>
-<div id="9b075344" class="cell" data-execution_count="1">
+<div id="ebbd859c" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -265,7 +265,7 @@ Najpierw zrozumiemy, <strong>co oznacza brak danych</strong>.</p>
 </section>
 <section id="wczytanie-danych" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="wczytanie-danych"><span class="header-section-number">3</span> Wczytanie danych</h2>
-<div id="0edbdb5c" class="cell" data-execution_count="2">
+<div id="7e2f076b" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> sns.load_dataset(<span class="st">"titanic"</span>)</span>
@@ -396,7 +396,7 @@ Najpierw zrozumiemy, <strong>co oznacza brak danych</strong>.</p>
 </section>
 <section id="sprawdzenie-liczby-braków-danych" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="sprawdzenie-liczby-braków-danych"><span class="header-section-number">4</span> Sprawdzenie liczby braków danych</h2>
-<div id="0af75e38" class="cell" data-execution_count="3">
+<div id="59fb0242" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>missing_count <span class="op">=</span> df.isna().<span class="bu">sum</span>().sort_values(ascending<span class="op">=</span><span class="va">False</span>)</span>
@@ -424,7 +424,7 @@ dtype: int64</code></pre>
 </section>
 <section id="sprawdzenie-procentu-braków-danych" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="sprawdzenie-procentu-braków-danych"><span class="header-section-number">5</span> Sprawdzenie procentu braków danych</h2>
-<div id="f691a429" class="cell" data-execution_count="4">
+<div id="da57d321" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>missing_percent <span class="op">=</span> (df.isna().mean() <span class="op">*</span> <span class="dv">100</span>).sort_values(ascending<span class="op">=</span><span class="va">False</span>)</span>
@@ -452,7 +452,7 @@ dtype: float64</code></pre>
 </section>
 <section id="tabela-podsumowująca-braki-danych" class="level2" data-number="6">
 <h2 data-number="6" class="anchored" data-anchor-id="tabela-podsumowująca-braki-danych"><span class="header-section-number">6</span> Tabela podsumowująca braki danych</h2>
-<div id="eff774e4" class="cell" data-execution_count="5">
+<div id="3594d496" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>missing_summary <span class="op">=</span> pd.DataFrame({</span>
@@ -513,7 +513,7 @@ dtype: float64</code></pre>
 </section>
 <section id="wizualizacja-braków-danych" class="level2" data-number="7">
 <h2 data-number="7" class="anchored" data-anchor-id="wizualizacja-braków-danych"><span class="header-section-number">7</span> Wizualizacja braków danych</h2>
-<div id="3c6c72d9" class="cell" data-execution_count="6">
+<div id="7a050491" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>missing_summary[<span class="st">"missing_percent"</span>].plot(kind<span class="op">=</span><span class="st">"bar"</span>, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
@@ -577,7 +577,7 @@ dtype: float64</code></pre>
 <section id="dlaczego-nie-zawsze-usuwamy-wiersze" class="level2" data-number="9">
 <h2 data-number="9" class="anchored" data-anchor-id="dlaczego-nie-zawsze-usuwamy-wiersze"><span class="header-section-number">9</span> Dlaczego nie zawsze usuwamy wiersze?</h2>
 <p>Najprostsza metoda to usunąć wszystkie wiersze z brakami:</p>
-<div id="29e06bf0" class="cell" data-execution_count="7">
+<div id="75104598" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>df.dropna().shape</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -587,7 +587,7 @@ dtype: float64</code></pre>
 </div>
 </div>
 <p>Porównajmy to z oryginalnym rozmiarem danych:</p>
-<div id="98f48561" class="cell" data-execution_count="8">
+<div id="fe5052d5" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>df.shape</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -609,7 +609,7 @@ dtype: float64</code></pre>
 <h2 data-number="10" class="anchored" data-anchor-id="kopia-danych-do-czyszczenia"><span class="header-section-number">10</span> Kopia danych do czyszczenia</h2>
 <p>Nie modyfikujemy oryginalnego DataFrame bezpośrednio.<br>
 Tworzymy kopię roboczą:</p>
-<div id="4c3af663" class="cell" data-execution_count="9">
+<div id="5aebd57b" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>df_clean <span class="op">=</span> df.copy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -621,7 +621,7 @@ Tworzymy kopię roboczą:</p>
 <h2 data-number="11" class="anchored" data-anchor-id="usunięcie-kolumn-z-dużą-liczbą-braków-lub-nadmiarowych-informacji"><span class="header-section-number">11</span> Usunięcie kolumn z dużą liczbą braków lub nadmiarowych informacji</h2>
 <p>Kolumna <code>deck</code> ma bardzo dużo braków, dlatego usuwamy ją z dalszej analizy.</p>
 <p>Kolumna <code>embark_town</code> zawiera informację podobną do <code>embarked</code>, więc również możemy ją usunąć.</p>
-<div id="4ff92eb0" class="cell" data-execution_count="10">
+<div id="3d4c86fc" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>df_clean <span class="op">=</span> df_clean.drop(columns<span class="op">=</span>[<span class="st">"deck"</span>, <span class="st">"embark_town"</span>])</span>
@@ -742,7 +742,7 @@ Tworzymy kopię roboczą:</p>
 <h2 data-number="12" class="anchored" data-anchor-id="uzupełnienie-braków-w-kolumnie-age"><span class="header-section-number">12</span> Uzupełnienie braków w kolumnie <code>age</code></h2>
 <p>Wiek jest ważną cechą, więc nie chcemy usuwać tej kolumny.</p>
 <p>Sprawdźmy rozkład wieku:</p>
-<div id="0cfcaee0" class="cell" data-execution_count="11">
+<div id="e8eb2693" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>df_clean[<span class="st">"age"</span>].describe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -760,7 +760,7 @@ Name: age, dtype: float64</code></pre>
 </div>
 </div>
 <p>Sprawdźmy medianę wieku:</p>
-<div id="240bc28d" class="cell" data-execution_count="12">
+<div id="2bf3d6d0" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>age_median <span class="op">=</span> df_clean[<span class="st">"age"</span>].median()</span>
@@ -771,7 +771,7 @@ Name: age, dtype: float64</code></pre>
 </div>
 </div>
 <p>Uzupełniamy braki medianą:</p>
-<div id="8f54f461" class="cell" data-execution_count="13">
+<div id="1b4548f0" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>df_clean[<span class="st">"age"</span>] <span class="op">=</span> df_clean[<span class="st">"age"</span>].fillna(age_median)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -785,7 +785,7 @@ Jeżeli w danych są bardzo młodzi albo bardzo starsi pasażerowie, mediana daj
 <h2 data-number="13" class="anchored" data-anchor-id="uzupełnienie-braków-w-kolumnie-embarked"><span class="header-section-number">13</span> Uzupełnienie braków w kolumnie <code>embarked</code></h2>
 <p>Kolumna <code>embarked</code> oznacza port wejścia na statek.</p>
 <p>Sprawdźmy najczęstszą wartość:</p>
-<div id="d312ec71" class="cell" data-execution_count="14">
+<div id="61c88aca" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>df_clean[<span class="st">"embarked"</span>].value_counts()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -799,7 +799,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>Wyznaczmy modę, czyli najczęściej występującą wartość:</p>
-<div id="006c6229" class="cell" data-execution_count="15">
+<div id="ad8685e0" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>embarked_mode <span class="op">=</span> df_clean[<span class="st">"embarked"</span>].mode()[<span class="dv">0</span>]</span>
@@ -810,7 +810,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>Uzupełniamy braki najczęstszą wartością:</p>
-<div id="2f290720" class="cell" data-execution_count="16">
+<div id="8655a95d" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>df_clean[<span class="st">"embarked"</span>] <span class="op">=</span> df_clean[<span class="st">"embarked"</span>].fillna(embarked_mode)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -819,7 +819,7 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="sprawdzenie-efektu-czyszczenia" class="level2" data-number="14">
 <h2 data-number="14" class="anchored" data-anchor-id="sprawdzenie-efektu-czyszczenia"><span class="header-section-number">14</span> Sprawdzenie efektu czyszczenia</h2>
-<div id="d044f261" class="cell" data-execution_count="17">
+<div id="1dcc7a7e" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>df_clean.isna().<span class="bu">sum</span>().sort_values(ascending<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -845,7 +845,7 @@ dtype: int64</code></pre>
 </section>
 <section id="porównanie-przed-i-po-czyszczeniu" class="level2" data-number="15">
 <h2 data-number="15" class="anchored" data-anchor-id="porównanie-przed-i-po-czyszczeniu"><span class="header-section-number">15</span> Porównanie przed i po czyszczeniu</h2>
-<div id="fab262bc" class="cell" data-execution_count="18">
+<div id="6ca3a46e" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>comparison <span class="op">=</span> pd.DataFrame({</span>
@@ -899,7 +899,7 @@ dtype: int64</code></pre>
 <section id="zapis-oczyszczonego-pliku" class="level2" data-number="16">
 <h2 data-number="16" class="anchored" data-anchor-id="zapis-oczyszczonego-pliku"><span class="header-section-number">16</span> Zapis oczyszczonego pliku</h2>
 <p>Na koniec możemy zapisać częściowo oczyszczony zbiór danych do folderu <code>data/processed</code>.</p>
-<div id="c722fc06" class="cell" data-execution_count="19">
+<div id="861f38b9" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>df_clean.to_csv(<span class="st">"data/processed/titanic_missing_cleaned.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
